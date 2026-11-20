@@ -1190,22 +1190,28 @@
     const rng = makeDailyRng('6ECLUB_DAILY_EARN_' + key);
     const randInt = (min, max) => min + Math.floor(rng() * (max - min + 1));
 
-    const yesterdayCommission = +(7561 + Math.floor(rng() * 6800) + (randInt(1, 99) / 100)).toFixed(2);
-    const totalDepUsers = randInt(306, 344);
-    const depGap = randInt(10, 24);
-    const dirDepUsers = Math.floor((totalDepUsers - depGap) / 2);
-    const teamDepUsers = totalDepUsers - dirDepUsers;
+    // Yesterday Total Commission: 4000 - 6000
+    const yesterdayCommission = +(randInt(4000, 5999) + (randInt(0, 99) / 100)).toFixed(2);
 
-    const dirReg = dirDepUsers + randInt(24, 42);
-    const teamReg = Math.max(dirReg + randInt(6, 18), teamDepUsers + randInt(24, 44));
+    // Direct Invitees:
+    // Deposit users: 70 - 90
+    // Register users: 80 - 110 (always >= deposit users)
+    const dirDepUsers = randInt(70, 90);
+    const dirReg = randInt(Math.max(80, dirDepUsers), 110);
+    // Deposit amount: (deposit users * 500) + 5000-9000
+    const dirDepAmountVal = dirDepUsers * 500 + randInt(5000, 9000);
+    // First deposit users: 10 - 20 less than deposit users
+    const dirFirstDep = dirDepUsers - randInt(10, 20);
 
-    const dirExtra = randInt(500, 12500);
-    const teamExtra = dirExtra + randInt(500, 7500);
-    const dirDepAmountVal = dirDepUsers * 500 + 5000 + dirExtra;
-    const teamDepAmountVal = teamDepUsers * 500 + 5000 + teamExtra;
-
-    const dirFirstDep = dirDepUsers - randInt(18, 30);
-    const teamFirstDep = teamDepUsers - randInt(20, 32);
+    // Team Invitees:
+    // Deposit users: 20 - 40
+    // Register users: 30 - 50 (always >= deposit users)
+    const teamDepUsers = randInt(20, 40);
+    const teamReg = randInt(Math.max(30, teamDepUsers), 50);
+    // Deposit amount: (deposit users * 500) + 1000-2000 extra
+    const teamDepAmountVal = teamDepUsers * 500 + randInt(1000, 2000);
+    // First deposit users: equal to deposit users
+    const teamFirstDep = teamDepUsers;
 
     const thisWeek = +(yesterdayCommission * (4.2 + rng() * 2.1)).toFixed(2);
     const totalCommission = +(thisWeek * (2.6 + rng() * 1.4)).toFixed(2);
@@ -1270,14 +1276,14 @@
     if (lvl >= 2) {
       const ratios = { 2: 0.45, 3: 0.32, 4: 0.28, 5: 0.25, 6: 0.22 };
       const f = ratios[lvl] || 0.22;
-      depositNumber = Math.max(55, Math.round(depositNumber * f) + randInt(-6, 8));
-      firstDepositCount = Math.max(35, depositNumber - randInt(14, 24));
-      depositAmount = Math.max(40000, depositNumber * 500 + 5000 + randInt(1200, 14000));
+      depositNumber = Math.max(12, Math.round(depositNumber * f) + randInt(-2, 3));
+      firstDepositCount = Math.max(8, depositNumber - randInt(2, 6));
+      depositAmount = Math.max(8000, depositNumber * 500 + 2000 + randInt(500, 2500));
     }
 
-    const numberOfBettors = depositNumber + randInt(30, 52);
+    const numberOfBettors = depositNumber + randInt(10, 20);
     const totalBet = +(depositAmount * (3.1 + rng() * 0.85)).toFixed(2);
-    const firstDepositAmount = Math.max(15000, depositAmount - randInt(Math.round(depositAmount * 0.14), Math.round(depositAmount * 0.24)));
+    const firstDepositAmount = Math.max(5000, depositAmount - randInt(Math.round(depositAmount * 0.14), Math.round(depositAmount * 0.24)));
 
     const cardSpecs = lvl >= 1
       ? [
