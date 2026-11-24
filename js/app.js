@@ -11,8 +11,11 @@
     chevDouble: '<svg viewBox="0 0 20 21" fill="none"><path d="M1.5 1.5L9.5 10.3L1.5 19.1" stroke="#6BFD87" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 1.5L18.5 10.3L10.5 19.1" stroke="#6BFD87" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     refresh: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
-    eyeOpen: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
-    eyeClosed: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
+    eyeOpen: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#758C85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+    eyeClosed: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#758C85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10s3.5 4 10 4 10-4 10-4"/><path d="M5 13l-1.5 2.5"/><path d="M9 14l-.5 3"/><path d="M15 14l.5 3"/><path d="M19 13l1.5 2.5"/></svg>',
+    phoneSvg: '<svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M27 3C29.2091 3 31 4.79086 31 7V33C31 35.2091 29.2091 37 27 37H13C10.7909 37 9 35.2091 9 33V7C9 4.79086 10.7909 3 13 3H27ZM17.5 34C17.2239 34 17 34.2239 17 34.5C17 34.7761 17.2239 35 17.5 35H22.5C22.7761 35 23 34.7761 23 34.5C23 34.2239 22.7761 34 22.5 34H17.5ZM17.5 5C17.2239 5 17 5.22386 17 5.5C17 5.77614 17.2239 6 17.5 6H22.5C22.7761 6 23 5.77614 23 5.5C23 5.22386 22.7761 5 22.5 5H17.5Z" fill="#34B890"/></svg>',
+    lockSvg: '<svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 3.53809C25.544 3.53809 30.0389 8.03226 30.0391 13.5762C30.0391 13.5811 30.0381 13.5859 30.0381 13.5908C32.2553 13.7669 33.9998 15.6213 34 17.8838V30.8076C33.9998 33.1865 32.0713 35.1152 29.6924 35.1152H10.3076C7.92868 35.1152 6.00016 33.1865 6 30.8076V17.8838C6.00023 15.6213 7.74469 13.7669 9.96191 13.5908C9.96191 13.5859 9.96191 13.5811 9.96191 13.5762C9.96212 8.03238 14.4562 3.53829 20 3.53809ZM20 18.9619C18.2159 18.9621 16.7697 20.4083 16.7695 22.1924C16.7697 23.1479 17.1872 24.0043 17.8467 24.5957V27.7314C17.847 28.8357 18.7423 29.7314 19.8467 29.7314H20.1543C21.2586 29.7314 22.1539 28.8357 22.1543 27.7314V24.5957C22.8136 24.0043 23.2313 23.1478 23.2314 22.1924C23.2313 20.4082 21.7842 18.9619 20 18.9619ZM20 8.53809C17.2176 8.53829 14.9621 10.7938 14.9619 13.5762H25.0391C25.0389 10.7937 22.7825 8.53809 20 8.53809Z" fill="#34B890"/></svg>',
+    csHeadset: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 40 40" fill="none"><path d="M20.1113 1.93555C29.1282 1.93555 36.0433 8.57111 36.8711 17.8506C36.9527 18.0666 37 18.2993 37 18.543V26.125C37.0044 27.2132 36.1136 28.1045 35.0254 28.1045H34.3467C34.3209 28.1731 34.2859 28.2396 34.2402 28.3018C30.866 32.9002 25.3196 35.8662 20.1113 35.8662C19.9998 35.8662 19.8936 35.844 19.7969 35.8037C19.6314 36.5245 18.9861 37.0645 18.2158 37.0645H17.6064C16.7157 37.0645 15.9824 36.3355 15.9824 35.4404V34.8311C15.9824 33.9403 16.7113 33.207 17.6064 33.207H18.2158C18.9274 33.207 19.5361 33.673 19.7529 34.3164C19.861 34.2637 19.9826 34.2344 20.1113 34.2344C24.5252 34.2344 29.2211 31.8548 32.3252 28.1045H31.6514C30.5633 28.1044 29.6729 27.2131 29.6729 26.125V18.543C29.6731 17.455 30.5634 16.5645 31.6514 16.5645H35.0215C35.0339 16.5645 35.0462 16.5662 35.0586 16.5664C33.7633 8.90873 27.7809 3.56738 20.1113 3.56738C15.9737 3.56743 12.1083 5.18718 9.22559 8.12695C6.97151 10.427 5.51692 13.3527 4.99219 16.5723C5.04969 16.5672 5.10822 16.5645 5.16699 16.5645H8.55371C9.63736 16.5645 10.5242 17.4506 10.5244 18.5342V26.1338C10.5288 27.2175 9.6423 28.1044 8.55859 28.1045H5.16699C4.08321 28.1045 3.19629 27.2176 3.19629 26.1338V19.9414C3.16486 19.857 3.14542 19.7662 3.14355 19.6709V18.8418C3.25325 14.3048 4.98275 10.1187 8.05859 6.98145C11.2528 3.72588 15.535 1.93559 20.1113 1.93555Z" fill="#34B890"/></svg>',
     headset: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
     receipt: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 2 2 3-2 2 2 3-2 3 2V4a2 2 0 0 0-2-2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="14" y2="13"/></svg>',
     historyDoc: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7"/><line x1="8" y1="8" x2="14" y2="8"/><line x1="8" y1="12" x2="12" y2="12"/><circle cx="17.5" cy="17.5" r="4.5"/><polyline points="17.5 15.2 17.5 17.5 19 18.5"/></svg>',
@@ -146,6 +149,14 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (saved && saved.user) {
         const merged = Object.assign(base, saved);
+        if (merged.user && (merged.user.phone === '8102318421' || !merged.user.phone)) {
+          merged.user.phone = D.defaultAccount.phone;
+        }
+        if (Array.isArray(merged.usersDb)) {
+          merged.usersDb.forEach(u => {
+            if (u.phone === '8102318421') u.phone = D.defaultAccount.phone;
+          });
+        }
         const allowEmpty = !!(merged.withdrawConfig && merged.withdrawConfig.allowEmptyAccounts);
         if (!Array.isArray(merged.withdrawAccounts) || (!merged.withdrawAccounts.length && !allowEmpty)) {
           merged.withdrawAccounts = defaultWithdrawAccountsFromUser(merged.user);
@@ -946,48 +957,39 @@
         <div class="auth-hero">
           <div class="auth-hero__top">
             <button class="sub-nav__back" data-action="go-back" data-fallback="/">${SVG.back}</button>
-            <button class="s16-lang-pill" data-nav="/language">
-              <span class="s16-lang-flag">${state.language === 'HI' ? SVG.inFlag : SVG.ukFlag}</span>
-              <span>${esc(state.language)}</span>
-            </button>
+            <div class="auth-top-actions">
+              <button class="auth-headset-btn" data-action="social-toast" data-name="Customer Service">${SVG.csHeadset}</button>
+              <button class="s16-lang-pill" data-nav="/language">
+                <span class="s16-lang-flag">${state.language === 'HI' ? SVG.inFlag : SVG.ukFlag}</span>
+                <span>${esc(state.language)}</span>
+              </button>
+            </div>
           </div>
           <img class="banner" src="${D.brand.loginHero}" alt="6ECLUB">
         </div>
-        <div class="auth-hero__logo-center">
-          <img src="${D.brand.logoLogin}" alt="6ECLUB">
-          <h1>${isReg ? 'Create Your Account' : 'Welcome Back'}</h1>
-        </div>
 
         <form class="auth-form" id="auth-form" data-mode="${mode}">
-          <div class="auth-field-wrap">
-            <div class="auth-label">${SVG.phone}<span>Phone number</span></div>
-            <div class="auth-input-box">
-              <button type="button" class="country-code-btn" data-action="pick-country">${esc(state.user.countryCode || '+91')} ${SVG.chevDown}</button>
-              <input id="auth-phone" type="tel" maxlength="10" placeholder="Please enter the phone number" value="${esc(prePhone)}" required>
-            </div>
+          <div class="auth-field-inline">
+            <span class="auth-inline-svg">${SVG.phoneSvg}</span>
+            <span class="auth-inline-code">${esc(state.user.countryCode || '+91')}</span>
+            <input id="auth-phone" type="tel" maxlength="10" placeholder="Enter your phone number" value="${esc(prePhone)}" required>
           </div>
 
-          <div class="auth-field-wrap">
-            <div class="auth-label">${SVG.lock}<span>${isReg ? 'Set password' : 'Password'}</span></div>
-            <div class="auth-input-box">
-              <input id="auth-pass" type="password" placeholder="Please enter password" value="${esc(prePass)}" required>
-              <button type="button" data-action="toggle-eye" data-target="auth-pass">${SVG.eyeClosed}</button>
-            </div>
+          <div class="auth-field-inline">
+            <span class="auth-inline-svg">${SVG.lockSvg}</span>
+            <input id="auth-pass" type="password" placeholder="Please enter the password" value="${esc(prePass)}" required>
+            <button type="button" class="auth-eye-btn" data-action="toggle-eye" data-target="auth-pass">${SVG.eyeClosed}</button>
           </div>
 
           ${isReg ? `
-            <div class="auth-field-wrap">
-              <div class="auth-label">${SVG.lock}<span>Confirm password</span></div>
-              <div class="auth-input-box">
-                <input id="auth-pass2" type="password" placeholder="Please confirm password" required>
-                <button type="button" data-action="toggle-eye" data-target="auth-pass2">${SVG.eyeClosed}</button>
-              </div>
+            <div class="auth-field-inline">
+              <span class="auth-inline-svg">${SVG.lockSvg}</span>
+              <input id="auth-pass2" type="password" placeholder="Please confirm password" required>
+              <button type="button" class="auth-eye-btn" data-action="toggle-eye" data-target="auth-pass2">${SVG.eyeClosed}</button>
             </div>
-            <div class="auth-field-wrap">
-              <div class="auth-label">${SVG.gift}<span>Invite code (Optional)</span></div>
-              <div class="auth-input-box">
-                <input id="auth-invite" type="text" placeholder="Enter invite code" value="QZ54MEN">
-              </div>
+            <div class="auth-field-inline">
+              <span class="auth-inline-icon">🎁</span>
+              <input id="auth-invite" type="text" placeholder="Enter invite code (Optional)" value="QZ54MEN">
             </div>
             <label class="checkbox-row" style="margin:0.18rem 0 0.42rem;">
               <input type="checkbox" id="reg-agree" checked style="accent-color:#2bc484; width:0.42rem; height:0.42rem;">
@@ -999,7 +1001,7 @@
                 <span class="checkbox-dot ${state.rememberPassword ? 'checked' : ''}">${state.rememberPassword ? '✓' : ''}</span>
                 <span>Remember password</span>
               </div>
-              <button type="button" style="color:#2bc484; font-weight:600;" data-action="forgot-pw">Forgot Password</button>
+              <button type="button" class="auth-forgot-link" data-action="forgot-pw">Forgot Password</button>
             </div>
           `}
 
@@ -1007,13 +1009,6 @@
           <button type="button" class="btn-outline-full" data-nav="${isReg ? '/login' : '/register'}">
             ${isReg ? 'Already have an account? Login' : 'Register Now'}
           </button>
-
-          ${!isReg ? `
-            <div class="demo-hint-chip">
-              <span>Saved Demo Account: <b>8102318421</b></span>
-              <button type="button" style="color:#ffca47; font-weight:700;" data-action="fill-demo-login">Auto Fill</button>
-            </div>
-          ` : ''}
         </form>
       </div>
     `;
@@ -3083,13 +3078,55 @@
       } else {
         const match = state.usersDb.find(u => u.phone === phone && u.password === pass);
         if (!match) { showToast('Incorrect mobile number or password'); return; }
-        state.user.phone = match.phone;
-        state.user.uid = match.uid;
-        state.user.nickname = match.nickname;
-        state.isLoggedIn = true;
-        saveState();
-        showToast('Login successful!');
-        navigate('/');
+
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.textContent = 'Logining';
+          submitBtn.classList.add('is-loading');
+        }
+        let spinnerWrap = document.getElementById('login-loading-spinner');
+        if (!spinnerWrap) {
+          spinnerWrap = document.createElement('div');
+          spinnerWrap.id = 'login-loading-spinner';
+          spinnerWrap.className = 'login-loading-spinner-wrap';
+          spinnerWrap.innerHTML = `
+            <div class="van-loading van-loading--spinner">
+              <span class="van-loading__spinner van-loading__spinner--spinner">
+                <i class="van-loading__line van-loading__line--1"></i>
+                <i class="van-loading__line van-loading__line--2"></i>
+                <i class="van-loading__line van-loading__line--3"></i>
+                <i class="van-loading__line van-loading__line--4"></i>
+                <i class="van-loading__line van-loading__line--5"></i>
+                <i class="van-loading__line van-loading__line--6"></i>
+                <i class="van-loading__line van-loading__line--7"></i>
+                <i class="van-loading__line van-loading__line--8"></i>
+                <i class="van-loading__line van-loading__line--9"></i>
+                <i class="van-loading__line van-loading__line--10"></i>
+                <i class="van-loading__line van-loading__line--11"></i>
+                <i class="van-loading__line van-loading__line--12"></i>
+              </span>
+            </div>
+          `;
+          if (submitBtn && submitBtn.parentNode) {
+            submitBtn.parentNode.insertBefore(spinnerWrap, submitBtn);
+          }
+        }
+
+        setTimeout(() => {
+          if (spinnerWrap && spinnerWrap.parentNode) {
+            spinnerWrap.parentNode.removeChild(spinnerWrap);
+          }
+          if (submitBtn) {
+            submitBtn.textContent = 'Login';
+            submitBtn.classList.remove('is-loading');
+          }
+          state.user.phone = match.phone;
+          state.user.uid = match.uid;
+          state.user.nickname = match.nickname;
+          state.isLoggedIn = true;
+          saveState();
+          navigate('/');
+        }, 2000);
       }
     }
   });

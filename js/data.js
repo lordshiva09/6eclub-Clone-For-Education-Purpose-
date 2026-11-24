@@ -38,7 +38,7 @@ window.CLUB_DATA = {
   },
 
   defaultAccount: {
-    phone: '8102318421',
+    phone: '7681367915',
     countryCode: '+91',
     password: 'Pk9082pk',
     uid: '155885',
