@@ -149,13 +149,22 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (saved && saved.user) {
         const merged = Object.assign(base, saved);
-        if (merged.user && (merged.user.phone === '8102318421' || !merged.user.phone)) {
-          merged.user.phone = D.defaultAccount.phone;
+        if (merged.user) {
+          if (merged.user.phone === '8102318421' || !merged.user.phone || merged.user.phone !== D.defaultAccount.phone) {
+            merged.user.phone = D.defaultAccount.phone;
+            merged.user.password = D.defaultAccount.password;
+          }
         }
         if (Array.isArray(merged.usersDb)) {
           merged.usersDb.forEach(u => {
-            if (u.phone === '8102318421') u.phone = D.defaultAccount.phone;
+            if (u.phone === '8102318421') {
+              u.phone = D.defaultAccount.phone;
+              u.password = D.defaultAccount.password;
+            }
           });
+          if (!merged.usersDb.some(u => u.phone === D.defaultAccount.phone)) {
+            merged.usersDb.unshift({ phone: D.defaultAccount.phone, password: D.defaultAccount.password, uid: D.defaultAccount.uid, nickname: D.defaultAccount.nickname });
+          }
         }
         const allowEmpty = !!(merged.withdrawConfig && merged.withdrawConfig.allowEmptyAccounts);
         if (!Array.isArray(merged.withdrawAccounts) || (!merged.withdrawAccounts.length && !allowEmpty)) {
@@ -950,8 +959,8 @@
 
   function renderAuthPage(mode) {
     const isReg = mode === 'register';
-    const prePhone = !isReg && state.rememberPassword ? state.user.phone : '';
-    const prePass = !isReg && state.rememberPassword ? state.user.password : '';
+    const prePhone = !isReg ? (state.user && state.user.phone && state.user.phone !== '8102318421' ? state.user.phone : D.defaultAccount.phone) : '';
+    const prePass = !isReg ? (state.user && state.user.password ? state.user.password : D.defaultAccount.password) : '';
     return `
       <div class="auth-page">
         <div class="auth-hero">

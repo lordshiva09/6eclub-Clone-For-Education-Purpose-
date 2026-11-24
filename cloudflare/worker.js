@@ -69,9 +69,19 @@ export class ClubStateDO extends DurableObject {
       };
     }
 
+    let dataStr = row.data;
+    if (dataStr.includes('8102318421')) {
+      dataStr = dataStr.replaceAll('8102318421', '7681367915');
+      this.ctx.storage.sql.exec(
+        'UPDATE shared_state SET data = ? WHERE id = ?',
+        dataStr,
+        'global'
+      );
+    }
+
     return {
       version: Number(row.version || 1),
-      shared: sanitizeSharedState(JSON.parse(row.data), defaults),
+      shared: sanitizeSharedState(JSON.parse(dataStr), defaults),
       updatedAt: row.updated_at || new Date().toISOString()
     };
   }
