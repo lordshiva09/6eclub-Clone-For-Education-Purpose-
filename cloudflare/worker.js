@@ -79,10 +79,29 @@ export class ClubStateDO extends DurableObject {
       );
     }
 
+    const parsed = JSON.parse(dataStr);
+    const prevSchema = Number(parsed && parsed.ledgerSchemaVersion || 0);
+    const prevSettledCount = Array.isArray(parsed && parsed.settledReportDates) ? parsed.settledReportDates.length : 0;
+    const sanitized = sanitizeSharedState(parsed, defaults);
+    let version = Number(row.version || 1);
+    let updatedAt = row.updated_at || new Date().toISOString();
+
+    if (prevSchema < Number(sanitized.ledgerSchemaVersion || 0) || (sanitized.settledReportDates || []).length > prevSettledCount) {
+      version += 1;
+      updatedAt = new Date().toISOString();
+      this.ctx.storage.sql.exec(
+        'UPDATE shared_state SET version = ?, data = ?, updated_at = ? WHERE id = ?',
+        version,
+        JSON.stringify(sanitized),
+        updatedAt,
+        'global'
+      );
+    }
+
     return {
-      version: Number(row.version || 1),
-      shared: sanitizeSharedState(JSON.parse(dataStr), defaults),
-      updatedAt: row.updated_at || new Date().toISOString()
+      version,
+      shared: sanitized,
+      updatedAt
     };
   }
 

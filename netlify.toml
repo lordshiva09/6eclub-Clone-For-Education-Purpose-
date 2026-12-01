@@ -5,7 +5,7 @@
 
 [functions]
   node_bundler = "esbuild"
-  included_files = ["js/data.js", "netlify/seed-state.json"]
+  included_files = ["js/ledger.js", "js/data.js", "netlify/seed-state.json"]
 
 [[headers]]
   for = "/*.html"

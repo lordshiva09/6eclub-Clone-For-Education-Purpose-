@@ -382,3 +382,17 @@ window.CLUB_DATA = {
     ]
   }
 };
+
+(function applyDynamicSeedLedger() {
+  const L = typeof window !== 'undefined' && window.CLUB_LEDGER;
+  if (!L) return;
+  const seed = L.buildFullSeedLedger(new Date());
+  window.CLUB_DATA.salaryChart = L.SALARY_CHART;
+  window.CLUB_DATA.adsFeeChart = L.ADS_FEE_CHART;
+  window.CLUB_DATA.balanceRecords = seed.balanceRecords;
+  window.CLUB_DATA.withdrawalHistory = seed.withdrawalHistory;
+  window.CLUB_DATA.settledReportDates = seed.settledReportDates;
+  window.CLUB_DATA.ledgerSchemaVersion = seed.ledgerSchemaVersion;
+  window.CLUB_DATA.defaultAccount.balance = seed.finalBalance;
+  window.CLUB_DATA.defaultAccount.withdrawable = seed.finalBalance;
+})();

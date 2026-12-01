@@ -2,6 +2,7 @@
   'use strict';
 
   const D = window.CLUB_DATA;
+  const L = window.CLUB_LEDGER;
   const STORAGE_KEY = '6eclub_mobile_clone_v1';
 
   const SVG = {
@@ -53,9 +54,20 @@
   }
 
   function nowStr() {
-    const d = new Date();
     const p = (v) => String(v).padStart(2, '0');
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    const ist = new Date(Date.now() + 330 * 60000);
+    let cand = `${ist.getUTCFullYear()}-${p(ist.getUTCMonth() + 1)}-${p(ist.getUTCDate())} ${p(ist.getUTCHours())}:${p(ist.getUTCMinutes())}:${p(ist.getUTCSeconds())}`;
+    const latestTime = typeof state !== 'undefined' && state && Array.isArray(state.balanceRecords) && state.balanceRecords[0]
+      ? String(state.balanceRecords[0].time || '')
+      : '';
+    if (latestTime && cand <= latestTime) {
+      const parsed = new Date(latestTime.replace(' ', 'T') + '+05:30');
+      if (!Number.isNaN(parsed.getTime())) {
+        const nextIst = new Date(parsed.getTime() + 1000 + 330 * 60000);
+        cand = `${nextIst.getUTCFullYear()}-${p(nextIst.getUTCMonth() + 1)}-${p(nextIst.getUTCDate())} ${p(nextIst.getUTCHours())}:${p(nextIst.getUTCMinutes())}:${p(nextIst.getUTCSeconds())}`;
+      }
+    }
+    return cand;
   }
 
   function defaultWithdrawAccountsFromUser(user) {
@@ -137,6 +149,8 @@
       statsRange: 'Today',
       giftHistory: [],
       balanceRecords: [...D.balanceRecords],
+      ledgerSchemaVersion: D.ledgerSchemaVersion || (L ? L.LEDGER_SCHEMA_VERSION : 2),
+      settledReportDates: [...(D.settledReportDates || [])],
       wingoMode: 'WinGo_30S',
       wingoMult: 1,
       wingoHistoryTab: 'Game history',
@@ -171,6 +185,11 @@
           merged.withdrawAccounts = defaultWithdrawAccountsFromUser(merged.user);
           merged.selectedWdAccountId = merged.withdrawAccounts[0] ? merged.withdrawAccounts[0].id : '';
         }
+        if (!saved.ledgerSchemaVersion || Number(saved.ledgerSchemaVersion) < (L ? L.LEDGER_SCHEMA_VERSION : 2)) {
+          merged.ledgerSchemaVersion = 0;
+          merged.settledReportDates = null;
+        }
+        if (L) L.reconcileLedgerState(merged, new Date());
         // Invitees Overview should always default to "All" on entry/reload
         merged.invTab = 'subordinate';
         merged.invSearch = '';
@@ -181,6 +200,7 @@
         return merged;
       }
     } catch (_) {}
+    if (L) L.reconcileLedgerState(base, new Date());
     return base;
   }
 
@@ -200,7 +220,9 @@
     'wingoMyBets',
     'wingoLastDrawTs',
     'claimedMilestones',
-    'language'
+    'language',
+    'ledgerSchemaVersion',
+    'settledReportDates'
   ];
   const SYNC_CLIENT_ID = 'c_' + Math.random().toString(36).slice(2, 9) + '_' + Date.now().toString(36);
   let syncEnabled = typeof window !== 'undefined' && /^https?:$/.test(window.location.protocol);
@@ -248,7 +270,11 @@
       }
     }
     if (nextVer) serverVersion = nextVer;
+    const settledRemote = L ? L.reconcileLedgerState(state, new Date()).changed : false;
     writeLocalCache();
+    if (settledRemote) {
+      flushStateToServer({ reason: 'daily_ledger_settle' });
+    }
 
     if (meta?.renderNow !== false) {
       const ae = document.activeElement;
@@ -1148,201 +1174,15 @@
     `;
   }
 
-  const PLATFORM_LAUNCH_KEY = '2026-11-09';
-
-  function getLocalDateKey(d = new Date()) {
-    const p = (v) => String(v).padStart(2, '0');
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-  }
-
-  function getReportBaseDate(d = new Date()) {
-    return new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
-  }
-
-  function getReportDateKey(d = new Date()) {
-    return getLocalDateKey(getReportBaseDate(d));
-  }
-
-  function getActiveReportDates(maxDays = 30, baseDate = getReportBaseDate()) {
-    const dates = [];
-    for (let i = 0; i < maxDays; i++) {
-      const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() - i);
-      const dk = getLocalDateKey(d);
-      if (dk < PLATFORM_LAUNCH_KEY) break;
-      dates.push(dk);
-    }
-    return dates;
-  }
-
-  function makeDailyRng(seedStr) {
-    let h = 2166136261 >>> 0;
-    for (let i = 0; i < seedStr.length; i++) {
-      h ^= seedStr.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    let s = h >>> 0;
-    return () => {
-      s = (s + 0x6D2B79F5) >>> 0;
-      let t = Math.imul(s ^ (s >>> 15), 1 | s);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-
-  function getDailyEarnStats(dateKey) {
-    const key = dateKey || getReportDateKey();
-    const rng = makeDailyRng('6ECLUB_DAILY_EARN_' + key);
-    const randInt = (min, max) => min + Math.floor(rng() * (max - min + 1));
-
-    // Yesterday Total Commission: 4000 - 6000
-    const yesterdayCommission = +(randInt(4000, 5999) + (randInt(0, 99) / 100)).toFixed(2);
-
-    // Direct Invitees:
-    // Deposit users: 70 - 90
-    // Register users: 80 - 110 (always >= deposit users)
-    const dirDepUsers = randInt(70, 90);
-    const dirReg = randInt(Math.max(80, dirDepUsers), 110);
-    // Deposit amount: (deposit users * 500) + 5000-9000
-    const dirDepAmountVal = dirDepUsers * 500 + randInt(5000, 9000);
-    // First deposit users: 10 - 20 less than deposit users
-    const dirFirstDep = dirDepUsers - randInt(10, 20);
-
-    // Team Invitees:
-    // Deposit users: 20 - 40
-    // Register users: 30 - 50 (always >= deposit users)
-    const teamDepUsers = randInt(20, 40);
-    const teamReg = randInt(Math.max(30, teamDepUsers), 50);
-    // Deposit amount: (deposit users * 500) + 1000-2000 extra
-    const teamDepAmountVal = teamDepUsers * 500 + randInt(1000, 2000);
-    // First deposit users: equal to deposit users
-    const teamFirstDep = teamDepUsers;
-
-    const thisWeek = +(yesterdayCommission * (4.2 + rng() * 2.1)).toFixed(2);
-    const totalCommission = +(thisWeek * (2.6 + rng() * 1.4)).toFixed(2);
-
-    return {
-      dateKey: key,
-      yesterdayCommission,
-      thisWeek,
-      totalCommission,
-      directCount: dirReg,
-      teamCount: teamReg,
-      direct: {
-        registered: dirReg,
-        depositUsers: dirDepUsers,
-        depositAmount: fmtMoney(dirDepAmountVal),
-        depositAmountNum: dirDepAmountVal,
-        firstDepositUsers: dirFirstDep
-      },
-      team: {
-        registered: teamReg,
-        depositUsers: teamDepUsers,
-        depositAmount: fmtMoney(teamDepAmountVal),
-        depositAmountNum: teamDepAmountVal,
-        firstDepositUsers: teamFirstDep
-      }
-    };
-  }
-
-  function getWeeklyEarnStats(baseDate = getReportBaseDate()) {
-    let weeklyCommission = 0;
-    let weeklyDirectDeposits = 0;
-    let weeklyTeamDeposits = 0;
-    let totalCommission = 0;
-    const dates = getActiveReportDates(30, baseDate);
-    for (let i = 0; i < dates.length; i++) {
-      const ds = getDailyEarnStats(dates[i]);
-      totalCommission += ds.yesterdayCommission;
-      if (i < 7) {
-        weeklyCommission += ds.yesterdayCommission;
-        weeklyDirectDeposits += ds.direct.depositUsers;
-        weeklyTeamDeposits += ds.team.depositUsers;
-      }
-    }
-    return {
-      weeklyCommission: +weeklyCommission.toFixed(2),
-      totalCommission: +totalCommission.toFixed(2),
-      weeklyDirectDeposits,
-      weeklyTeamDeposits
-    };
-  }
-
-  function computeSingleDayOverview(key, levelFilter) {
-    const lvl = Number(levelFilter || 0);
-    const earn = getDailyEarnStats(key);
-    const rng = makeDailyRng('6ECLUB_DAILY_OVERVIEW_' + key + (lvl > 1 ? '_L' + lvl : ''));
-    const randInt = (min, max) => min + Math.floor(rng() * (max - min + 1));
-
-    let depositNumber = earn.direct.depositUsers + earn.team.depositUsers;
-    let firstDepositCount = earn.direct.firstDepositUsers + earn.team.firstDepositUsers;
-    let depositAmount = earn.direct.depositAmountNum + earn.team.depositAmountNum;
-
-    if (lvl >= 2) {
-      const ratios = { 2: 0.45, 3: 0.32, 4: 0.28, 5: 0.25, 6: 0.22 };
-      const f = ratios[lvl] || 0.22;
-      depositNumber = Math.max(12, Math.round(depositNumber * f) + randInt(-2, 3));
-      firstDepositCount = Math.max(8, depositNumber - randInt(2, 6));
-      depositAmount = Math.max(8000, depositNumber * 500 + 2000 + randInt(500, 2500));
-    }
-
-    const numberOfBettors = depositNumber + randInt(10, 20);
-    const totalBet = +(depositAmount * (3.1 + rng() * 0.85)).toFixed(2);
-    const firstDepositAmount = Math.max(5000, depositAmount - randInt(Math.round(depositAmount * 0.14), Math.round(depositAmount * 0.24)));
-
-    const cardSpecs = lvl >= 1
-      ? [
-          { prefix: String(171 + lvl), level: lvl },
-          { prefix: String(172 + (lvl % 2)), level: lvl },
-          { prefix: String(173 + (lvl % 2)), level: lvl },
-          { prefix: String(172 + (lvl % 3)), level: lvl },
-          ...(lvl === 1 ? [{ prefix: '173', level: 1 }, { prefix: '172', level: 1 }] : [])
-        ]
-      : [
-          { prefix: '173', level: 1 },
-          { prefix: '172', level: 1 },
-          { prefix: '172', level: 1 },
-          { prefix: '173', level: 1 },
-          { prefix: '174', level: 2 },
-          { prefix: '175', level: 2 }
-        ];
-
-    const usedUids = new Set();
-    const records = cardSpecs.map((sp) => {
-      let uid = '';
-      do {
-        uid = sp.prefix + String(randInt(100, 999));
-      } while (usedUids.has(uid));
-      usedUids.add(uid);
-      const deposit = randInt(1000, 5000);
-      const bet = +(deposit * (3 + rng())).toFixed(2);
-      const commission = +(bet * 0.006).toFixed(2);
-      return { uid, level: sp.level, deposit, bet, commission, firstDeposit: true, time: key };
-    });
-
-    const invitees = records.map(r => ({ uid: r.uid, level: r.level, joinedAt: key, firstDeposit: r.deposit }));
-    for (let j = 0; j < 2; j++) {
-      let pUid = '';
-      do {
-        pUid = '171' + String(randInt(100, 999));
-      } while (usedUids.has(pUid));
-      usedUids.add(pUid);
-      invitees.push({ uid: pUid, level: lvl >= 1 ? lvl : 1, joinedAt: key, firstDeposit: 0 });
-    }
-
-    return {
-      dateKey: key,
-      summary: {
-        depositNumber,
-        depositAmount,
-        numberOfBettors,
-        totalBet,
-        firstDepositCount,
-        firstDepositAmount
-      },
-      records,
-      invitees
-    };
-  }
+  const PLATFORM_LAUNCH_KEY = L.PLATFORM_LAUNCH_KEY;
+  const getLocalDateKey = (d) => L.getLocalDateKey(d);
+  const getReportBaseDate = (d) => L.getReportBaseDate(d);
+  const getReportDateKey = (d) => L.getReportDateKey(d);
+  const getActiveReportDates = (maxDays = 30, baseDate) => L.getActiveReportDates(maxDays, baseDate);
+  const makeDailyRng = (seedStr) => L.makeDailyRng(seedStr);
+  const getDailyEarnStats = (dateKey) => L.getDailyEarnStats(dateKey);
+  const getWeeklyEarnStats = (baseDate) => L.getWeeklyEarnStats(baseDate);
+  const computeSingleDayOverview = (key, levelFilter) => L.computeSingleDayOverview(key, levelFilter);
 
   function getOverviewDataForDate(dateKey, levelFilter) {
     const lvl = Number(levelFilter || 0);
@@ -1861,14 +1701,21 @@
   }
 
   function renderWithdrawHistory() {
+    const todayKey = L.getCurrentIstDateKey();
     const periods = [
-      { id: '1 Day', range: '2026-11-10 to 2026-11-11', maxDays: 1 },
-      { id: '7 Days', range: '2026-11-04 to 2026-11-11', maxDays: 7 },
-      { id: '30 Days', range: '2026-10-12 to 2026-11-11', maxDays: 30 }
+      { id: '1 Day', range: `${L.addDaysToKey(todayKey, -1)} to ${todayKey}`, maxDays: 1 },
+      { id: '7 Days', range: `${L.addDaysToKey(todayKey, -7)} to ${todayKey}`, maxDays: 7 },
+      { id: '30 Days', range: `${L.addDaysToKey(todayKey, -30)} to ${todayKey}`, maxDays: 30 }
     ];
     const activePeriod = periods.find(p => p.id === state.whPeriod) || periods[0];
     const records = routeDataReady
-      ? (state.withdrawalHistory || D.withdrawalHistory).filter(item => Number(item.daysAgo || 0) <= activePeriod.maxDays)
+      ? (state.withdrawalHistory || D.withdrawalHistory).filter(item => {
+          const itemKey = String(item.time || '').slice(0, 10);
+          const age = /^\d{4}-\d{2}-\d{2}$/.test(itemKey)
+            ? L.diffDaysBetweenKeys(todayKey, itemKey)
+            : Number(item.daysAgo || 0);
+          return age <= activePeriod.maxDays;
+        })
       : [];
     const fmtCash = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const whCopySvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="12" height="14" rx="2" fill="rgba(37,202,131,0.55)"/><rect x="9" y="7" width="12" height="14" rx="2" fill="#25ca83"/></svg>';

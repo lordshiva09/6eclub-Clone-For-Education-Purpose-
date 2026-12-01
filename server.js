@@ -78,10 +78,21 @@ function createStore(defaultShared) {
 
     const getSnapshot = () => {
       const r = selectStmt.get('global');
+      const parsed = JSON.parse(r.data);
+      const prevSchema = Number(parsed && parsed.ledgerSchemaVersion || 0);
+      const prevSettledCount = Array.isArray(parsed && parsed.settledReportDates) ? parsed.settledReportDates.length : 0;
+      const sanitized = sanitizeSharedState(parsed, defaultShared);
+      let version = Number(r.version);
+      let updatedAt = r.updated_at;
+      if (prevSchema < Number(sanitized.ledgerSchemaVersion || 0) || (sanitized.settledReportDates || []).length > prevSettledCount) {
+        version += 1;
+        updatedAt = nowIso();
+        updateStmt.run(version, JSON.stringify(sanitized), updatedAt, 'global');
+      }
       return {
-        version: Number(r.version),
-        shared: sanitizeSharedState(JSON.parse(r.data), defaultShared),
-        updatedAt: r.updated_at
+        version,
+        shared: sanitized,
+        updatedAt
       };
     };
 

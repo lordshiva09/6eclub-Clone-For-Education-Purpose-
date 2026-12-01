@@ -737,6 +737,20 @@
       <div class="adm-card">
         <div class="adm-card-head">
           <div>
+            <h2 class="adm-card-title">Auto Daily Salary, Ads Fund &amp; Commission Engine</h2>
+            <p class="adm-card-sub">Calculates daily Salary (from deposit members), Ads Fund (10,000–15,000 from FR chart), Yesterday's Commission, and automatic partial Withdrawals with realistic chronological timestamps.</p>
+          </div>
+        </div>
+        <div id="adm-ledger-summary" style="font-size:12.5px;color:var(--adm-muted);margin-bottom:10px;line-height:1.55;"></div>
+        <div class="adm-btn-row">
+          <button id="rebuild-ledger-btn" class="adm-btn adm-btn-primary adm-btn-sm" type="button">Rebuild Auto Balance Records</button>
+          <button id="recalc-running-btn" class="adm-btn adm-btn-secondary adm-btn-sm" type="button">Recalculate Running Balances</button>
+        </div>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-card-head">
+          <div>
             <h2 id="rec-form-heading" class="adm-card-title">Add Balance Record (#/records Details)</h2>
             <p class="adm-card-sub">Create, edit, reorder, or delete entries shown on the Balance Record page.</p>
           </div>
@@ -876,6 +890,7 @@
 
   <div id="adm-toast" class="adm-toast" role="status" aria-live="polite"></div>
 
+  <script src="js/ledger.js"></script>
   <script>
     (function () {
       'use strict';
@@ -1286,6 +1301,17 @@
       }
 
       function renderBalanceRecordsList() {
+        const sumEl = document.getElementById('adm-ledger-summary');
+        if (sumEl && window.CLUB_LEDGER) {
+          const p = window.CLUB_LEDGER.getReportPreviewSummary();
+          const recCount = (serverShared && Array.isArray(serverShared.balanceRecords)) ? serverShared.balanceRecords.length : 0;
+          sumEl.innerHTML =
+            `Latest Report Day (<b>${esc(p.reportKey)}</b> → Settled <b>${esc(p.settleKey)}</b>): ` +
+            `Level 1 Deposit Members: <b style="color:#fff;">${p.depMembers}</b> → Salary: <b style="color:#36ef48;">${fmtMoney(p.salary)}</b> • ` +
+            `Direct FR: <b style="color:#fff;">${p.frCount}</b> → Ads Fund: <b style="color:#36ef48;">${fmtMoney(p.adsTotal)}</b> (${p.adsChunks.map(c => '+' + c).join(', ')}) • ` +
+            `Yesterday's Commission: <b style="color:var(--adm-gold);">${fmtMoney(p.yesterdayCommission)}</b> • ` +
+            `Total Records: <b style="color:#fff;">${recCount}</b>`;
+        }
         const host = document.getElementById('records-list');
         if (!host || !serverShared) return;
         const list = serverShared.balanceRecords || [];
@@ -1805,6 +1831,34 @@
             if (editingWhIndex === idx) resetWhForm();
             showToast('Withdrawal record deleted');
           } catch (err) { showToast(err.message, true); }
+        }
+      });
+
+      document.getElementById('rebuild-ledger-btn').addEventListener('click', async () => {
+        if (!window.CLUB_LEDGER) { showToast('Ledger module missing', true); return; }
+        try {
+          await mutateAndSave('admin_rebuild_ledger', (s) => {
+            window.CLUB_LEDGER.reconcileLedgerState(s, new Date(), { forceRebuild: true });
+          });
+          showToast('Rebuilt full Balance Records, Withdrawals & Balance accurately');
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+
+      document.getElementById('recalc-running-btn').addEventListener('click', async () => {
+        if (!window.CLUB_LEDGER) { showToast('Ledger module missing', true); return; }
+        try {
+          await mutateAndSave('admin_recalc_running_balances', (s) => {
+            const res = window.CLUB_LEDGER.recomputeRunningBalances(s.balanceRecords || [], 0);
+            s.balanceRecords = res.balanceRecords;
+            s.user = s.user || {};
+            s.user.balance = res.finalBalance;
+            s.user.withdrawable = res.finalBalance;
+          });
+          showToast('Recalculated running balances & wallet total');
+        } catch (err) {
+          showToast(err.message, true);
         }
       });
 
