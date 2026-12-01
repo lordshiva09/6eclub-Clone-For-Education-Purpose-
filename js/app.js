@@ -509,6 +509,9 @@
 
   /** Simulates the brief API settle delay after initial paint on reload or route/filter change. */
   function beginRouteView(route, delayOverrideMs) {
+    if (L && L.reconcileLedgerState(state, new Date()).changed) {
+      saveState({ reason: 'daily_ledger_settle' });
+    }
     clearTimeout(routeLoadTimer);
     if (routeLoadRaf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(routeLoadRaf);
     routeLoadRaf = null;
