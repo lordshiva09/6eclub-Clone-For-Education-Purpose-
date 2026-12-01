@@ -1308,7 +1308,7 @@
           sumEl.innerHTML =
             `Latest Report Day (<b>${esc(p.reportKey)}</b> → Settled <b>${esc(p.settleKey)}</b>): ` +
             `Level 1 Deposit Members: <b style="color:#fff;">${p.depMembers}</b> → Salary: <b style="color:#36ef48;">${fmtMoney(p.salary)}</b> • ` +
-            `Direct FR: <b style="color:#fff;">${p.frCount}</b> → Ads Fund: <b style="color:#36ef48;">${fmtMoney(p.adsTotal)}</b> (${p.adsChunks.map(c => '+' + c).join(', ')}) • ` +
+            `Direct FR: <b style="color:#fff;">${p.frCount}</b> → Ads Fund: <b style="color:#36ef48;">${fmtMoney(p.adsTotal)}</b> • ` +
             `Yesterday's Commission: <b style="color:var(--adm-gold);">${fmtMoney(p.yesterdayCommission)}</b> • ` +
             `Total Records: <b style="color:#fff;">${recCount}</b>`;
         }

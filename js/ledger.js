@@ -7,7 +7,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const LEDGER_SCHEMA_VERSION = 2;
+  const LEDGER_SCHEMA_VERSION = 3;
   const PLATFORM_LAUNCH_KEY = '2026-11-09';
   const IST_OFFSET_MS = 330 * 60 * 1000;
 
@@ -314,19 +314,9 @@
     return Math.max(10000, Math.min(15000, rounded));
   }
 
-  function splitAdsFundChunks(totalAmount, rng) {
+  function splitAdsFundChunks(totalAmount) {
     const clamped = Math.max(10000, Math.min(15000, Math.round(Number(totalAmount || 10000) / 1000) * 1000));
-    const presets = {
-      10000: [[10000], [5000, 5000], [10000]],
-      11000: [[10000, 1000]],
-      12000: [[10000, 2000], [10000, 1000, 1000]],
-      13000: [[10000, 2000, 1000]],
-      14000: [[10000, 2000, 2000], [10000, 2000, 1000, 1000]],
-      15000: [[10000, 5000], [10000, 2000, 2000, 1000]]
-    };
-    const choices = presets[clamped] || [[clamped]];
-    const r = typeof rng === 'function' ? rng() : Math.random();
-    return choices[Math.floor(r * choices.length)].slice();
+    return [clamped];
   }
 
   // Requirement 4: Withdrawal leaving a natural random-looking final balance (e.g. 279.03, 370.xx, 736.xx)
@@ -456,8 +446,8 @@
       tIdx++;
     }
 
-    // 3. Ads Fund entries summing to adsTotal (10,000 .. 15,000)
-    adsChunks.forEach((chunkAmt, idx) => {
+    // 3. Single Ads Fund entry per day (10,000 .. 15,000)
+    adsChunks.forEach((chunkAmt) => {
       running = +(running + chunkAmt).toFixed(2);
       txChrono.push({
         type: 'Bonus Deposit',
@@ -467,7 +457,7 @@
         balance: running.toFixed(2),
         note: 'ads funds',
         isIncome: true,
-        ledgerKey: `ads_${reportKey}_${idx}`
+        ledgerKey: `ads_${reportKey}`
       });
     });
 
@@ -611,7 +601,7 @@
     const newRecsDesc = [];
     const newWdsDesc = [];
     for (const dk of missingKeys) {
-      if (existingKeys.has(`comm_${dk}`) || existingKeys.has(`salary_${dk}`) || existingKeys.has(`ads_${dk}_0`)) {
+      if (existingKeys.has(`comm_${dk}`) || existingKeys.has(`salary_${dk}`) || existingKeys.has(`ads_${dk}`) || existingKeys.has(`ads_${dk}_0`)) {
         settledSet.add(dk);
         continue;
       }

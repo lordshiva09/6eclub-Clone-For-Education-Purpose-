@@ -42,17 +42,17 @@
     "selectedWdAccountId": "",
     "withdrawalHistory": [
       {
-        "id": "WD261130915720566kHm",
-        "time": "2026-12-01 19:15:11",
+        "id": "WD261130582364204kHm",
+        "time": "2026-12-01 18:08:37",
         "cash": 26000,
-        "method": "BankCard",
+        "method": "USDT",
         "status": "Completed",
         "daysAgo": 0,
         "ledgerKey": "wd_2026-11-30"
       },
       {
-        "id": "WD261129969419160kHm",
-        "time": "2026-11-30 19:23:15",
+        "id": "WD261129668390467kHm",
+        "time": "2026-11-30 18:42:21",
         "cash": 28000,
         "method": "BankCard",
         "status": "Completed",
@@ -60,35 +60,35 @@
         "ledgerKey": "wd_2026-11-29"
       },
       {
-        "id": "WD261128246093156kHm",
-        "time": "2026-11-29 19:06:51",
+        "id": "WD261128286366585kHm",
+        "time": "2026-11-29 18:35:24",
         "cash": 25000,
-        "method": "BankCard",
+        "method": "USDT",
         "status": "Completed",
         "daysAgo": 2,
         "ledgerKey": "wd_2026-11-28"
       },
       {
-        "id": "WD261127496845527kHm",
-        "time": "2026-11-28 18:36:24",
+        "id": "WD261127171615417kHm",
+        "time": "2026-11-28 19:02:15",
         "cash": 27500,
-        "method": "USDT",
+        "method": "BankCard",
         "status": "Completed",
         "daysAgo": 3,
         "ledgerKey": "wd_2026-11-27"
       },
       {
-        "id": "WD261126575703888kHm",
-        "time": "2026-11-27 18:01:47",
+        "id": "WD261126413416883kHm",
+        "time": "2026-11-27 18:50:59",
         "cash": 28000,
-        "method": "BankCard",
+        "method": "USDT",
         "status": "Completed",
         "daysAgo": 4,
         "ledgerKey": "wd_2026-11-26"
       },
       {
-        "id": "WD261125927669520kHm",
-        "time": "2026-11-26 19:13:55",
+        "id": "WD261125446586344kHm",
+        "time": "2026-11-26 19:12:16",
         "cash": 25000,
         "method": "USDT",
         "status": "Completed",
@@ -96,8 +96,8 @@
         "ledgerKey": "wd_2026-11-25"
       },
       {
-        "id": "WD261124715615966kHm",
-        "time": "2026-11-25 18:53:57",
+        "id": "WD261124274762012kHm",
+        "time": "2026-11-25 18:17:43",
         "cash": 29000,
         "method": "BankCard",
         "status": "Completed",
@@ -105,17 +105,17 @@
         "ledgerKey": "wd_2026-11-24"
       },
       {
-        "id": "WD261123967561747kHm",
-        "time": "2026-11-24 18:30:44",
+        "id": "WD261123393183085kHm",
+        "time": "2026-11-24 19:00:30",
         "cash": 27000,
-        "method": "USDT",
+        "method": "BankCard",
         "status": "Completed",
         "daysAgo": 7,
         "ledgerKey": "wd_2026-11-23"
       },
       {
-        "id": "WD261122631327822kHm",
-        "time": "2026-11-23 18:09:24",
+        "id": "WD261122614057307kHm",
+        "time": "2026-11-23 19:17:03",
         "cash": 28000,
         "method": "BankCard",
         "status": "Completed",
@@ -123,17 +123,17 @@
         "ledgerKey": "wd_2026-11-22"
       },
       {
-        "id": "WD261121266480416kHm",
-        "time": "2026-11-22 19:16:31",
+        "id": "WD261121496357512kHm",
+        "time": "2026-11-22 17:50:08",
         "cash": 28000,
-        "method": "BankCard",
+        "method": "USDT",
         "status": "Completed",
         "daysAgo": 9,
         "ledgerKey": "wd_2026-11-21"
       },
       {
-        "id": "WD261120577417025kHm",
-        "time": "2026-11-21 19:19:52",
+        "id": "WD261120803554989kHm",
+        "time": "2026-11-21 19:12:11",
         "cash": 26000,
         "method": "BankCard",
         "status": "Completed",
@@ -141,8 +141,8 @@
         "ledgerKey": "wd_2026-11-20"
       },
       {
-        "id": "WD261119804828370kHm",
-        "time": "2026-11-20 18:31:36",
+        "id": "WD261119654678300kHm",
+        "time": "2026-11-20 19:03:35",
         "cash": 25500,
         "method": "BankCard",
         "status": "Completed",
@@ -150,8 +150,8 @@
         "ledgerKey": "wd_2026-11-19"
       },
       {
-        "id": "WD261118760560184kHm",
-        "time": "2026-11-19 18:44:53",
+        "id": "WD261118549398656kHm",
+        "time": "2026-11-19 18:52:58",
         "cash": 28000,
         "method": "BankCard",
         "status": "Completed",
@@ -159,8 +159,8 @@
         "ledgerKey": "wd_2026-11-18"
       },
       {
-        "id": "WD261117793891969kHm",
-        "time": "2026-11-18 19:05:22",
+        "id": "WD261117714878765kHm",
+        "time": "2026-11-18 18:22:53",
         "cash": 28500,
         "method": "BankCard",
         "status": "Completed",
@@ -168,17 +168,17 @@
         "ledgerKey": "wd_2026-11-17"
       },
       {
-        "id": "WD261116732859914kHm",
-        "time": "2026-11-17 18:18:23",
+        "id": "WD261116534763992kHm",
+        "time": "2026-11-17 19:09:13",
         "cash": 26000,
-        "method": "USDT",
+        "method": "BankCard",
         "status": "Completed",
         "daysAgo": 14,
         "ledgerKey": "wd_2026-11-16"
       },
       {
-        "id": "WD261115926021651kHm",
-        "time": "2026-11-16 17:53:30",
+        "id": "WD261115553336118kHm",
+        "time": "2026-11-16 18:01:59",
         "cash": 25000,
         "method": "BankCard",
         "status": "Completed",
@@ -186,8 +186,8 @@
         "ledgerKey": "wd_2026-11-15"
       },
       {
-        "id": "WD261114613533789kHm",
-        "time": "2026-11-15 18:29:27",
+        "id": "WD261114991615224kHm",
+        "time": "2026-11-15 18:42:08",
         "cash": 28000,
         "method": "USDT",
         "status": "Completed",
@@ -195,17 +195,17 @@
         "ledgerKey": "wd_2026-11-14"
       },
       {
-        "id": "WD261113323633627kHm",
-        "time": "2026-11-14 17:57:32",
+        "id": "WD261113213961336kHm",
+        "time": "2026-11-14 17:58:30",
         "cash": 28000,
-        "method": "BankCard",
+        "method": "USDT",
         "status": "Completed",
         "daysAgo": 17,
         "ledgerKey": "wd_2026-11-13"
       },
       {
-        "id": "WD261112465111944kHm",
-        "time": "2026-11-13 18:35:24",
+        "id": "WD261112718355778kHm",
+        "time": "2026-11-13 18:38:38",
         "cash": 29000,
         "method": "BankCard",
         "status": "Completed",
@@ -213,8 +213,8 @@
         "ledgerKey": "wd_2026-11-12"
       },
       {
-        "id": "WD261111696716218kHm",
-        "time": "2026-11-12 18:29:47",
+        "id": "WD261111132963068kHm",
+        "time": "2026-11-12 18:01:14",
         "cash": 25500,
         "method": "BankCard",
         "status": "Completed",
@@ -222,8 +222,8 @@
         "ledgerKey": "wd_2026-11-11"
       },
       {
-        "id": "WD261110509181606kHm",
-        "time": "2026-11-11 18:15:46",
+        "id": "WD261110898852768kHm",
+        "time": "2026-11-11 18:37:48",
         "cash": 25500,
         "method": "BankCard",
         "status": "Completed",
@@ -231,8 +231,8 @@
         "ledgerKey": "wd_2026-11-10"
       },
       {
-        "id": "WD261109421802212kHm",
-        "time": "2026-11-10 19:19:22",
+        "id": "WD261109401455485kHm",
+        "time": "2026-11-10 19:06:22",
         "cash": 29000,
         "method": "BankCard",
         "status": "Completed",
@@ -245,7 +245,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-12-01 19:15:11",
+        "time": "2026-12-01 18:08:37",
         "change": "-26000",
         "balance": "279.03",
         "isIncome": false,
@@ -254,37 +254,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-12-01 15:31:37",
-        "change": "+1000",
+        "time": "2026-12-01 13:58:23",
+        "change": "+13000",
         "balance": "26279.03",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-30_2"
+        "ledgerKey": "ads_2026-11-30"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-12-01 14:52:08",
-        "change": "+2000",
-        "balance": "25279.03",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-30_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-12-01 13:58:11",
-        "change": "+10000",
-        "balance": "23279.03",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-30_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-12-01 11:40:17",
+        "time": "2026-12-01 11:46:31",
         "change": "+8100",
         "balance": "13279.03",
         "note": "daily salary",
@@ -294,7 +274,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-12-01 00:38:57",
+        "time": "2026-12-01 01:17:29",
         "change": "+4706.29",
         "balance": "5179.03",
         "isIncome": true,
@@ -303,7 +283,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-30 19:23:15",
+        "time": "2026-11-30 18:42:21",
         "change": "-28000",
         "balance": "472.74",
         "isIncome": false,
@@ -312,37 +292,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-30 15:33:22",
-        "change": "+2000",
+        "time": "2026-11-30 14:07:23",
+        "change": "+14000",
         "balance": "28472.74",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-29_2"
+        "ledgerKey": "ads_2026-11-29"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-30 14:43:56",
-        "change": "+2000",
-        "balance": "26472.74",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-29_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-30 14:02:39",
-        "change": "+10000",
-        "balance": "24472.74",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-29_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-30 12:09:56",
+        "time": "2026-11-30 12:57:07",
         "change": "+8100",
         "balance": "14472.74",
         "note": "daily salary",
@@ -352,7 +312,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-30 01:13:43",
+        "time": "2026-11-30 00:27:02",
         "change": "+5990.24",
         "balance": "6372.74",
         "isIncome": true,
@@ -361,7 +321,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-29 19:06:51",
+        "time": "2026-11-29 18:35:24",
         "change": "-25000",
         "balance": "382.50",
         "isIncome": false,
@@ -370,37 +330,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-29 15:39:47",
-        "change": "+1000",
+        "time": "2026-11-29 14:18:54",
+        "change": "+12000",
         "balance": "25382.50",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-28_2"
+        "ledgerKey": "ads_2026-11-28"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-29 14:52:24",
-        "change": "+1000",
-        "balance": "24382.50",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-28_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-29 13:52:09",
-        "change": "+10000",
-        "balance": "23382.50",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-28_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-29 12:47:58",
+        "time": "2026-11-29 12:21:52",
         "change": "+8100",
         "balance": "13382.50",
         "note": "daily salary",
@@ -410,7 +350,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-29 00:56:22",
+        "time": "2026-11-29 01:06:29",
         "change": "+4589.08",
         "balance": "5282.50",
         "isIncome": true,
@@ -419,7 +359,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-28 18:36:24",
+        "time": "2026-11-28 19:02:15",
         "change": "-27500",
         "balance": "693.42",
         "isIncome": false,
@@ -428,27 +368,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-28 14:49:10",
-        "change": "+5000",
+        "time": "2026-11-28 14:18:22",
+        "change": "+15000",
         "balance": "28193.42",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-27_1"
+        "ledgerKey": "ads_2026-11-27"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-28 14:10:05",
-        "change": "+10000",
-        "balance": "23193.42",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-27_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-28 12:46:14",
+        "time": "2026-11-28 11:29:11",
         "change": "+8100",
         "balance": "13193.42",
         "note": "daily salary",
@@ -458,7 +388,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-28 00:30:25",
+        "time": "2026-11-28 00:30:42",
         "change": "+4402.87",
         "balance": "5093.42",
         "isIncome": true,
@@ -467,7 +397,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-27 18:01:47",
+        "time": "2026-11-27 18:50:59",
         "change": "-28000",
         "balance": "690.55",
         "isIncome": false,
@@ -476,37 +406,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-27 15:33:17",
-        "change": "+2000",
+        "time": "2026-11-27 13:58:33",
+        "change": "+14000",
         "balance": "28690.55",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-26_2"
+        "ledgerKey": "ads_2026-11-26"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-27 14:41:18",
-        "change": "+2000",
-        "balance": "26690.55",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-26_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-27 14:05:47",
-        "change": "+10000",
-        "balance": "24690.55",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-26_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-27 11:40:50",
+        "time": "2026-11-27 12:10:19",
         "change": "+8100",
         "balance": "14690.55",
         "note": "daily salary",
@@ -516,7 +426,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-27 00:50:40",
+        "time": "2026-11-27 00:19:12",
         "change": "+5738.97",
         "balance": "6590.55",
         "isIncome": true,
@@ -525,7 +435,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-26 19:13:55",
+        "time": "2026-11-26 19:12:16",
         "change": "-25000",
         "balance": "851.58",
         "isIncome": false,
@@ -534,27 +444,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-26 14:39:13",
-        "change": "+2000",
+        "time": "2026-11-26 14:07:19",
+        "change": "+12000",
         "balance": "25851.58",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-25_1"
+        "ledgerKey": "ads_2026-11-25"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-26 14:03:38",
-        "change": "+10000",
-        "balance": "23851.58",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-25_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-26 12:09:43",
+        "time": "2026-11-26 11:18:12",
         "change": "+8100",
         "balance": "13851.58",
         "note": "daily salary",
@@ -564,7 +464,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-26 00:25:00",
+        "time": "2026-11-26 00:40:52",
         "change": "+4778.79",
         "balance": "5751.58",
         "isIncome": true,
@@ -573,7 +473,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-25 18:53:57",
+        "time": "2026-11-25 18:17:43",
         "change": "-29000",
         "balance": "972.79",
         "isIncome": false,
@@ -582,27 +482,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-25 15:01:44",
-        "change": "+5000",
+        "time": "2026-11-25 14:16:09",
+        "change": "+15000",
         "balance": "29972.79",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-24_1"
+        "ledgerKey": "ads_2026-11-24"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-25 14:10:31",
-        "change": "+10000",
-        "balance": "24972.79",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-24_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-25 12:38:52",
+        "time": "2026-11-25 12:55:37",
         "change": "+8100",
         "balance": "14972.79",
         "note": "daily salary",
@@ -612,7 +502,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-25 01:12:59",
+        "time": "2026-11-25 00:45:15",
         "change": "+5986.93",
         "balance": "6872.79",
         "isIncome": true,
@@ -621,7 +511,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-24 18:30:44",
+        "time": "2026-11-24 19:00:30",
         "change": "-27000",
         "balance": "885.86",
         "isIncome": false,
@@ -630,27 +520,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-24 14:47:10",
-        "change": "+5000",
+        "time": "2026-11-24 14:14:15",
+        "change": "+15000",
         "balance": "27885.86",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-23_1"
+        "ledgerKey": "ads_2026-11-23"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-24 14:08:20",
-        "change": "+10000",
-        "balance": "22885.86",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-23_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-24 12:32:38",
+        "time": "2026-11-24 12:36:36",
         "change": "+8100",
         "balance": "12885.86",
         "note": "daily salary",
@@ -660,7 +540,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-24 01:03:37",
+        "time": "2026-11-24 00:44:00",
         "change": "+4504.72",
         "balance": "4785.86",
         "isIncome": true,
@@ -669,7 +549,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-23 18:09:24",
+        "time": "2026-11-23 19:17:03",
         "change": "-28000",
         "balance": "281.14",
         "isIncome": false,
@@ -678,27 +558,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-23 15:12:41",
-        "change": "+5000",
+        "time": "2026-11-23 14:22:28",
+        "change": "+15000",
         "balance": "28281.14",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-22_1"
+        "ledgerKey": "ads_2026-11-22"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-23 14:17:55",
-        "change": "+10000",
-        "balance": "23281.14",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-22_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-23 12:59:42",
+        "time": "2026-11-23 13:09:41",
         "change": "+8100",
         "balance": "13281.14",
         "note": "daily salary",
@@ -708,7 +578,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-23 01:19:54",
+        "time": "2026-11-23 00:44:48",
         "change": "+4654.38",
         "balance": "5181.14",
         "isIncome": true,
@@ -717,7 +587,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-22 19:16:31",
+        "time": "2026-11-22 17:50:08",
         "change": "-28000",
         "balance": "526.76",
         "isIncome": false,
@@ -726,27 +596,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-22 14:40:39",
-        "change": "+5000",
+        "time": "2026-11-22 13:51:54",
+        "change": "+15000",
         "balance": "28526.76",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-21_1"
+        "ledgerKey": "ads_2026-11-21"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-22 13:56:26",
-        "change": "+10000",
-        "balance": "23526.76",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-21_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-22 11:18:54",
+        "time": "2026-11-22 12:54:17",
         "change": "+8100",
         "balance": "13526.76",
         "note": "daily salary",
@@ -756,7 +616,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-22 01:12:19",
+        "time": "2026-11-22 00:36:42",
         "change": "+4451.56",
         "balance": "5426.76",
         "isIncome": true,
@@ -765,7 +625,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-21 19:19:52",
+        "time": "2026-11-21 19:12:11",
         "change": "-26000",
         "balance": "975.20",
         "isIncome": false,
@@ -774,37 +634,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-21 15:47:38",
-        "change": "+1000",
+        "time": "2026-11-21 14:04:24",
+        "change": "+13000",
         "balance": "26975.20",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-20_2"
+        "ledgerKey": "ads_2026-11-20"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-21 14:49:24",
-        "change": "+2000",
-        "balance": "25975.20",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-20_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-21 14:05:56",
-        "change": "+10000",
-        "balance": "23975.20",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-20_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-21 12:00:07",
+        "time": "2026-11-21 12:50:25",
         "change": "+8100",
         "balance": "13975.20",
         "note": "daily salary",
@@ -814,7 +654,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-21 01:10:25",
+        "time": "2026-11-21 01:20:00",
         "change": "+5359.22",
         "balance": "5875.20",
         "isIncome": true,
@@ -823,7 +663,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-20 18:31:36",
+        "time": "2026-11-20 19:03:35",
         "change": "-25500",
         "balance": "515.98",
         "isIncome": false,
@@ -832,27 +672,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-20 15:16:33",
-        "change": "+2000",
+        "time": "2026-11-20 13:52:38",
+        "change": "+12000",
         "balance": "26015.98",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-19_1"
+        "ledgerKey": "ads_2026-11-19"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-20 14:27:09",
-        "change": "+10000",
-        "balance": "24015.98",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-19_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-20 11:21:20",
+        "time": "2026-11-20 13:13:43",
         "change": "+8100",
         "balance": "14015.98",
         "note": "daily salary",
@@ -862,7 +692,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-20 01:21:54",
+        "time": "2026-11-20 00:20:46",
         "change": "+5253.21",
         "balance": "5915.98",
         "isIncome": true,
@@ -871,7 +701,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-19 18:44:53",
+        "time": "2026-11-19 18:52:58",
         "change": "-28000",
         "balance": "662.77",
         "isIncome": false,
@@ -880,47 +710,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-19 16:49:37",
-        "change": "+1000",
+        "time": "2026-11-19 14:21:36",
+        "change": "+14000",
         "balance": "28662.77",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-18_3"
+        "ledgerKey": "ads_2026-11-18"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-19 16:01:38",
-        "change": "+1000",
-        "balance": "27662.77",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-18_2"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-19 15:09:04",
-        "change": "+2000",
-        "balance": "26662.77",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-18_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-19 14:18:31",
-        "change": "+10000",
-        "balance": "24662.77",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-18_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-19 12:56:51",
+        "time": "2026-11-19 11:28:06",
         "change": "+8100",
         "balance": "14662.77",
         "note": "daily salary",
@@ -930,7 +730,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-19 00:29:53",
+        "time": "2026-11-19 01:06:09",
         "change": "+5986.17",
         "balance": "6562.77",
         "isIncome": true,
@@ -939,7 +739,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-18 19:05:22",
+        "time": "2026-11-18 18:22:53",
         "change": "-28500",
         "balance": "576.60",
         "isIncome": false,
@@ -948,47 +748,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-18 16:27:02",
-        "change": "+1000",
+        "time": "2026-11-18 14:07:08",
+        "change": "+15000",
         "balance": "29076.60",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-17_3"
+        "ledgerKey": "ads_2026-11-17"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-18 15:33:54",
-        "change": "+2000",
-        "balance": "28076.60",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-17_2"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-18 14:50:13",
-        "change": "+2000",
-        "balance": "26076.60",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-17_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-18 13:58:28",
-        "change": "+10000",
-        "balance": "24076.60",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-17_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-18 12:09:08",
+        "time": "2026-11-18 11:38:59",
         "change": "+8100",
         "balance": "14076.60",
         "note": "daily salary",
@@ -998,7 +768,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-18 00:35:15",
+        "time": "2026-11-18 01:20:49",
         "change": "+5222.27",
         "balance": "5976.60",
         "isIncome": true,
@@ -1007,7 +777,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-17 18:18:23",
+        "time": "2026-11-17 19:09:13",
         "change": "-26000",
         "balance": "754.33",
         "isIncome": false,
@@ -1016,37 +786,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-17 16:09:52",
-        "change": "+1000",
+        "time": "2026-11-17 14:01:24",
+        "change": "+12000",
         "balance": "26754.33",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-16_2"
+        "ledgerKey": "ads_2026-11-16"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-17 15:12:31",
-        "change": "+1000",
-        "balance": "25754.33",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-16_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-17 14:27:15",
-        "change": "+10000",
-        "balance": "24754.33",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-16_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-17 11:50:14",
+        "time": "2026-11-17 13:06:23",
         "change": "+8100",
         "balance": "14754.33",
         "note": "daily salary",
@@ -1056,7 +806,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-17 01:18:17",
+        "time": "2026-11-17 01:02:23",
         "change": "+5679.28",
         "balance": "6654.33",
         "isIncome": true,
@@ -1065,7 +815,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-16 17:53:30",
+        "time": "2026-11-16 18:01:59",
         "change": "-25000",
         "balance": "975.05",
         "isIncome": false,
@@ -1074,37 +824,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-16 15:29:25",
-        "change": "+1000",
+        "time": "2026-11-16 14:04:07",
+        "change": "+13000",
         "balance": "25975.05",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-15_2"
+        "ledgerKey": "ads_2026-11-15"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-16 14:51:53",
-        "change": "+2000",
-        "balance": "24975.05",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-15_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-16 14:16:44",
-        "change": "+10000",
-        "balance": "22975.05",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-15_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-16 11:59:10",
+        "time": "2026-11-16 11:32:01",
         "change": "+8100",
         "balance": "12975.05",
         "note": "daily salary",
@@ -1114,7 +844,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-16 00:31:49",
+        "time": "2026-11-16 00:59:55",
         "change": "+4433.85",
         "balance": "4875.05",
         "isIncome": true,
@@ -1123,7 +853,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-15 18:29:27",
+        "time": "2026-11-15 18:42:08",
         "change": "-28000",
         "balance": "441.20",
         "isIncome": false,
@@ -1132,47 +862,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-15 16:49:34",
-        "change": "+1000",
+        "time": "2026-11-15 14:01:23",
+        "change": "+14000",
         "balance": "28441.20",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-14_3"
+        "ledgerKey": "ads_2026-11-14"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-15 15:47:49",
-        "change": "+1000",
-        "balance": "27441.20",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-14_2"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-15 14:58:27",
-        "change": "+2000",
-        "balance": "26441.20",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-14_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-15 14:06:45",
-        "change": "+10000",
-        "balance": "24441.20",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-14_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-15 11:50:09",
+        "time": "2026-11-15 11:35:51",
         "change": "+8100",
         "balance": "14441.20",
         "note": "daily salary",
@@ -1182,7 +882,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-15 00:33:42",
+        "time": "2026-11-15 01:07:03",
         "change": "+5867.55",
         "balance": "6341.20",
         "isIncome": true,
@@ -1191,7 +891,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-14 17:57:32",
+        "time": "2026-11-14 17:58:30",
         "change": "-28000",
         "balance": "473.65",
         "isIncome": false,
@@ -1200,47 +900,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-14 16:04:02",
-        "change": "+1000",
+        "time": "2026-11-14 14:22:45",
+        "change": "+15000",
         "balance": "28473.65",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-13_3"
+        "ledgerKey": "ads_2026-11-13"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-14 15:26:30",
-        "change": "+2000",
-        "balance": "27473.65",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-13_2"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-14 14:50:00",
-        "change": "+2000",
-        "balance": "25473.65",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-13_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-14 14:11:57",
-        "change": "+10000",
-        "balance": "23473.65",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-13_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-14 13:00:40",
+        "time": "2026-11-14 11:28:30",
         "change": "+8100",
         "balance": "13473.65",
         "note": "daily salary",
@@ -1250,7 +920,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-14 00:30:04",
+        "time": "2026-11-14 01:14:53",
         "change": "+5008.68",
         "balance": "5373.65",
         "isIncome": true,
@@ -1259,7 +929,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-13 18:35:24",
+        "time": "2026-11-13 18:38:38",
         "change": "-29000",
         "balance": "364.97",
         "isIncome": false,
@@ -1268,27 +938,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-13 15:24:31",
-        "change": "+5000",
+        "time": "2026-11-13 13:53:16",
+        "change": "+15000",
         "balance": "29364.97",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-12_1"
+        "ledgerKey": "ads_2026-11-12"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-13 14:23:01",
-        "change": "+10000",
-        "balance": "24364.97",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-12_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-13 11:23:25",
+        "time": "2026-11-13 13:05:38",
         "change": "+8100",
         "balance": "14364.97",
         "note": "daily salary",
@@ -1298,7 +958,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-13 01:17:55",
+        "time": "2026-11-13 00:42:52",
         "change": "+5762.56",
         "balance": "6264.97",
         "isIncome": true,
@@ -1307,7 +967,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-12 18:29:47",
+        "time": "2026-11-12 18:01:14",
         "change": "-25500",
         "balance": "502.41",
         "isIncome": false,
@@ -1316,37 +976,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-12 15:15:46",
-        "change": "+1000",
+        "time": "2026-11-12 14:22:11",
+        "change": "+13000",
         "balance": "26002.41",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-11_2"
+        "ledgerKey": "ads_2026-11-11"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-12 14:38:28",
-        "change": "+2000",
-        "balance": "25002.41",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-11_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-12 13:54:43",
-        "change": "+10000",
-        "balance": "23002.41",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-11_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-12 12:58:49",
+        "time": "2026-11-12 11:32:28",
         "change": "+8100",
         "balance": "13002.41",
         "note": "daily salary",
@@ -1356,7 +996,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-12 00:32:02",
+        "time": "2026-11-12 00:54:12",
         "change": "+4210.18",
         "balance": "4902.41",
         "isIncome": true,
@@ -1365,7 +1005,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-11 18:15:46",
+        "time": "2026-11-11 18:37:48",
         "change": "-25500",
         "balance": "692.23",
         "isIncome": false,
@@ -1374,37 +1014,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-11 15:29:11",
-        "change": "+1000",
+        "time": "2026-11-11 13:52:56",
+        "change": "+12000",
         "balance": "26192.23",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-10_2"
+        "ledgerKey": "ads_2026-11-10"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-11 14:41:06",
-        "change": "+1000",
-        "balance": "25192.23",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-10_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-11 13:59:44",
-        "change": "+10000",
-        "balance": "24192.23",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-10_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-11 11:22:17",
+        "time": "2026-11-11 12:52:45",
         "change": "+8100",
         "balance": "14192.23",
         "note": "daily salary",
@@ -1414,7 +1034,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-11 01:11:34",
+        "time": "2026-11-11 01:14:11",
         "change": "+5620.94",
         "balance": "6092.23",
         "isIncome": true,
@@ -1423,7 +1043,7 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-11-10 19:19:22",
+        "time": "2026-11-10 19:06:22",
         "change": "-29000",
         "balance": "471.29",
         "isIncome": false,
@@ -1432,47 +1052,17 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-10 16:25:30",
-        "change": "+1000",
+        "time": "2026-11-10 13:53:22",
+        "change": "+15000",
         "balance": "29471.29",
         "note": "ads funds",
         "isIncome": true,
-        "ledgerKey": "ads_2026-11-09_3"
+        "ledgerKey": "ads_2026-11-09"
       },
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-11-10 15:42:07",
-        "change": "+2000",
-        "balance": "28471.29",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-09_2"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-10 14:45:36",
-        "change": "+2000",
-        "balance": "26471.29",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-09_1"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-10 13:53:20",
-        "change": "+10000",
-        "balance": "24471.29",
-        "note": "ads funds",
-        "isIncome": true,
-        "ledgerKey": "ads_2026-11-09_0"
-      },
-      {
-        "type": "Bonus Deposit",
-        "category": "Income",
-        "time": "2026-11-10 11:23:44",
+        "time": "2026-11-10 11:26:04",
         "change": "+8100",
         "balance": "14471.29",
         "note": "daily salary",
@@ -1482,7 +1072,7 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-11-10 00:28:53",
+        "time": "2026-11-10 01:05:27",
         "change": "+5871.29",
         "balance": "6371.29",
         "isIncome": true,
@@ -1670,7 +1260,7 @@
     "wingoLastDrawTs": 1794402089737,
     "claimedMilestones": [],
     "language": "EN",
-    "ledgerSchemaVersion": 2,
+    "ledgerSchemaVersion": 3,
     "settledReportDates": [
       "2026-11-09",
       "2026-11-10",
