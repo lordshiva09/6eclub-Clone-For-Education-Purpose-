@@ -1214,7 +1214,10 @@
       return computeSingleDayOverview(dateKey, 0);
     }
 
-    // When 'All' + no calendar date chosen -> cumulative total across active days since launch (up to 30 days)
+    // When 'All' + no calendar date chosen -> cumulative total for the current calendar month only (resets on new month)
+    const todayKey = L.getCurrentIstDateKey();
+    const currentMonthPrefix = todayKey.slice(0, 7);
+    const monthDates = getActiveReportDates(31, reportDate).filter(dk => dk.startsWith(currentMonthPrefix));
     const summary = {
       depositNumber: 0,
       depositAmount: 0,
@@ -1225,8 +1228,8 @@
     };
     const records = [];
     const invitees = [];
-    for (let i = 0; i < activeDates.length; i++) {
-      const dk = activeDates[i];
+    for (let i = 0; i < monthDates.length; i++) {
+      const dk = monthDates[i];
       const dayOv = computeSingleDayOverview(dk, 0);
       summary.depositNumber += dayOv.summary.depositNumber;
       summary.depositAmount += dayOv.summary.depositAmount;

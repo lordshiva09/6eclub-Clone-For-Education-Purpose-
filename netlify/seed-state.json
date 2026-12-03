@@ -7,8 +7,8 @@
       "uid": "155885",
       "nickname": "MemberNNG0DA0S",
       "vipLevel": 0,
-      "balance": 279.03,
-      "withdrawable": 279.03,
+      "balance": 668.81,
+      "withdrawable": 668.81,
       "inviteCode": "QZ54MEN",
       "bankCard": {
         "bankName": "JIO PAYMENTS BANK LIMITED",
@@ -41,6 +41,24 @@
     "withdrawAccounts": [],
     "selectedWdAccountId": "",
     "withdrawalHistory": [
+      {
+        "id": "WD261202317327613kHm",
+        "time": "2026-12-03 09:55:42",
+        "cash": 23500,
+        "method": "USDT",
+        "status": "Processing",
+        "daysAgo": 0,
+        "ledgerKey": "wd_2026-12-02"
+      },
+      {
+        "id": "WD261201288955792kHm",
+        "time": "2026-12-02 19:13:55",
+        "cash": 28500,
+        "method": "BankCard",
+        "status": "Completed",
+        "daysAgo": 1,
+        "ledgerKey": "wd_2026-12-01"
+      },
       {
         "id": "WD261130582364204kHm",
         "time": "2026-12-01 18:08:37",
@@ -242,6 +260,82 @@
     ],
     "giftHistory": [],
     "balanceRecords": [
+      {
+        "type": "Withdraw",
+        "category": "Expense",
+        "time": "2026-12-03 09:55:42",
+        "change": "-23500",
+        "balance": "668.81",
+        "isIncome": false,
+        "ledgerKey": "wd_2026-12-02"
+      },
+      {
+        "type": "Bonus Deposit",
+        "category": "Income",
+        "time": "2026-12-03 07:35:31",
+        "change": "+13000",
+        "balance": "24168.81",
+        "note": "ads funds",
+        "isIncome": true,
+        "ledgerKey": "ads_2026-12-02"
+      },
+      {
+        "type": "Bonus Deposit",
+        "category": "Income",
+        "time": "2026-12-03 06:41:11",
+        "change": "+5100",
+        "balance": "11168.81",
+        "note": "daily salary",
+        "isIncome": true,
+        "ledgerKey": "salary_2026-12-02"
+      },
+      {
+        "type": "Send Commission",
+        "category": "Income",
+        "time": "2026-12-03 00:13:40",
+        "change": "+5348.28",
+        "balance": "6068.81",
+        "isIncome": true,
+        "ledgerKey": "comm_2026-12-02"
+      },
+      {
+        "type": "Withdraw",
+        "category": "Expense",
+        "time": "2026-12-02 19:13:55",
+        "change": "-28500",
+        "balance": "720.53",
+        "isIncome": false,
+        "ledgerKey": "wd_2026-12-01"
+      },
+      {
+        "type": "Bonus Deposit",
+        "category": "Income",
+        "time": "2026-12-02 14:08:55",
+        "change": "+15000",
+        "balance": "29220.53",
+        "note": "ads funds",
+        "isIncome": true,
+        "ledgerKey": "ads_2026-12-01"
+      },
+      {
+        "type": "Bonus Deposit",
+        "category": "Income",
+        "time": "2026-12-02 12:33:34",
+        "change": "+8100",
+        "balance": "14220.53",
+        "note": "daily salary",
+        "isIncome": true,
+        "ledgerKey": "salary_2026-12-01"
+      },
+      {
+        "type": "Send Commission",
+        "category": "Income",
+        "time": "2026-12-02 01:02:04",
+        "change": "+5841.50",
+        "balance": "6120.53",
+        "isIncome": true,
+        "ledgerKey": "comm_2026-12-01"
+      },
       {
         "type": "Withdraw",
         "category": "Expense",
@@ -1283,7 +1377,9 @@
       "2026-11-27",
       "2026-11-28",
       "2026-11-29",
-      "2026-11-30"
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02"
     ]
   }
 }
