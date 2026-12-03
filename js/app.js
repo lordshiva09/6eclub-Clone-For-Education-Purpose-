@@ -1243,6 +1243,15 @@
       }
     }
 
+    if (monthDates.length > 1 && summary.firstDepositCount > 0) {
+      const monthGapRng = makeDailyRng('6ECLUB_MONTH_OV_GAP_' + currentMonthPrefix + '_' + reportKey);
+      const monthGap = 30 + Math.floor(monthGapRng() * 11);
+      summary.depositNumber = summary.firstDepositCount + monthGap;
+      if (summary.numberOfBettors < summary.depositNumber + 10) {
+        summary.numberOfBettors = summary.depositNumber + 10 + Math.floor(monthGapRng() * 11);
+      }
+    }
+
     return {
       dateKey: reportKey,
       summary,

@@ -213,9 +213,13 @@
     if (lvl >= 2) {
       const ratios = { 2: 0.45, 3: 0.32, 4: 0.28, 5: 0.25, 6: 0.22 };
       const f = ratios[lvl] || 0.22;
-      depositNumber = Math.max(12, Math.round(depositNumber * f) + randInt(-2, 3));
-      firstDepositCount = Math.max(8, depositNumber - randInt(2, 6));
+      firstDepositCount = Math.max(8, Math.round(firstDepositCount * f) + randInt(-2, 3));
+      depositNumber = firstDepositCount + randInt(30, 40);
       depositAmount = Math.max(8000, depositNumber * 500 + 2000 + randInt(500, 2500));
+    } else {
+      const gapRng = makeDailyRng('6ECLUB_OV_DEPGAP_' + key);
+      const gap = 30 + Math.floor(gapRng() * 11);
+      depositNumber = firstDepositCount + gap;
     }
 
     const numberOfBettors = depositNumber + randInt(10, 20);
