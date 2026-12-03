@@ -7,7 +7,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const LEDGER_SCHEMA_VERSION = 3;
+  const LEDGER_SCHEMA_VERSION = 4;
   const PLATFORM_LAUNCH_KEY = '2026-11-09';
   const IST_OFFSET_MS = 330 * 60 * 1000;
 
@@ -138,20 +138,33 @@
     // Yesterday Total Commission: 4000 - 6000
     const yesterdayCommission = +(randInt(4000, 5999) + (randInt(0, 99) / 100)).toFixed(2);
 
-    // Direct Invitees:
-    const dirDepUsers = randInt(70, 90);
-    const dirReg = randInt(Math.max(80, dirDepUsers), 110);
-    const dirDepAmountVal = dirDepUsers * 500 + randInt(5000, 9000);
-    const dirFirstDep = dirDepUsers - randInt(10, 20);
+    // Base Direct & Team Invitees (keeps commission & first-deposit RNG stream untouched):
+    const baseDirDep = randInt(70, 90);
+    const baseDirReg = randInt(Math.max(80, baseDirDep), 110);
+    const baseDirDepAmt = baseDirDep * 500 + randInt(5000, 9000);
+    const dirFirstDep = baseDirDep - randInt(10, 20);
 
-    // Team Invitees:
-    const teamDepUsers = randInt(20, 40);
-    const teamReg = randInt(Math.max(30, teamDepUsers), 50);
-    const teamDepAmountVal = teamDepUsers * 500 + randInt(1000, 2000);
-    const teamFirstDep = teamDepUsers;
+    const baseTeamDep = randInt(20, 40);
+    const baseTeamReg = randInt(Math.max(30, baseTeamDep), 50);
+    const baseTeamDepAmt = baseTeamDep * 500 + randInt(1000, 2000);
+    const teamFirstDep = baseTeamDep;
 
     const thisWeek = +(yesterdayCommission * (4.2 + rng() * 2.1)).toFixed(2);
     const totalCommission = +(thisWeek * (2.6 + rng() * 1.4)).toFixed(2);
+
+    // Keep (Direct + Team Deposit Users) - (Direct + Team First Deposit Users) in [30..40]
+    // by increasing Deposit Users while matching Invitees Overview Level 1 / daily Deposit number:
+    const gapRng = makeDailyRng('6ECLUB_OV_DEPGAP_' + key);
+    const gap = 30 + Math.floor(gapRng() * 11);
+    const dirGap = Math.round(gap * 0.65);
+    const teamGap = gap - dirGap;
+
+    const dirDepUsers = dirFirstDep + dirGap;
+    const teamDepUsers = teamFirstDep + teamGap;
+    const dirReg = Math.max(baseDirReg, dirDepUsers + 4 + Math.floor(gapRng() * 12));
+    const teamReg = Math.max(baseTeamReg, teamDepUsers + 3 + Math.floor(gapRng() * 9));
+    const dirDepAmountVal = Math.max(baseDirDepAmt, dirDepUsers * 640 + 4000 + Math.floor(gapRng() * 2500));
+    const teamDepAmountVal = Math.max(baseTeamDepAmt, teamDepUsers * 640 + 1000 + Math.floor(gapRng() * 1500));
 
     return {
       dateKey: key,
@@ -216,10 +229,6 @@
       firstDepositCount = Math.max(8, Math.round(firstDepositCount * f) + randInt(-2, 3));
       depositNumber = firstDepositCount + randInt(30, 40);
       depositAmount = Math.max(8000, depositNumber * 500 + 2000 + randInt(500, 2500));
-    } else {
-      const gapRng = makeDailyRng('6ECLUB_OV_DEPGAP_' + key);
-      const gap = 30 + Math.floor(gapRng() * 11);
-      depositNumber = firstDepositCount + gap;
     }
 
     const numberOfBettors = depositNumber + randInt(10, 20);
