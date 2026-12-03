@@ -231,7 +231,9 @@
       depositAmount = Math.max(8000, depositNumber * 500 + 2000 + randInt(500, 2500));
     }
 
-    const numberOfBettors = depositNumber + randInt(10, 20);
+    const baseBettors = depositNumber + randInt(10, 20);
+    const betRng = makeDailyRng('6ECLUB_OV_BETINC_' + key + (lvl > 1 ? '_L' + lvl : ''));
+    const numberOfBettors = baseBettors + 20 + Math.floor(betRng() * 16);
     const totalBet = +(depositAmount * (3.1 + rng() * 0.85)).toFixed(2);
     const firstDepositAmount = Math.max(5000, depositAmount - randInt(Math.round(depositAmount * 0.14), Math.round(depositAmount * 0.24)));
 
@@ -277,6 +279,7 @@
 
     return {
       dateKey: key,
+      baseBettors,
       summary: {
         depositNumber,
         depositAmount,
