@@ -66,7 +66,7 @@ window.CLUB_DATA = {
   notices: [
     '【🎯 EXCLUSIVE OFFERS】 Deposit via UPI-QR now and claim up to +50% Instant Bonus!',
     '【🔥 DAILY WHEEL】 Deposit ₹500 to unlock Silver, Gold & Diamond Prize Wheel Spins!',
-    '【🏆 CHAMPION RANK】 Daily Profit Ranking Prize Pool exceeds ₹609,610 — Join WinGo & Aviator now!'
+    '【🏆 CHAMPION RANK】 Daily Profit Ranking Prize Pool exceeds ₹609610 — Join WinGo & Aviator now!'
   ],
 
   popularFrames: {
@@ -102,13 +102,13 @@ window.CLUB_DATA = {
     { user: 'Memb**NB', amount: '₹88.2K', img: 'assets/games/ARLottery/100634909-141892-file_20260920100634902.webp' },
     { user: 'Memb**T8', amount: '₹58.8K', img: 'assets/games/ARLottery/100634909-141892-file_20260920100634902.webp' },
     { user: 'Memb**WG', amount: '₹39.2K', img: 'assets/games/SPRIBE/aviator.png' },
-    { user: 'Memb**CC', amount: '₹5,880', img: 'assets/games/TB_Chess/073455287-160091-file_20261003193455284.webp' },
+    { user: 'Memb**CC', amount: '₹5880', img: 'assets/games/TB_Chess/073455287-160091-file_20261003193455284.webp' },
     { user: 'Memb**0G', amount: '₹44.1K', img: 'assets/games/JILI/124428840-96589-file_20260806124428828.webp' },
     { user: 'Memb**LQ', amount: '₹19.6K', img: 'assets/games/JILI/121851683-9353-223.png' },
     { user: 'Memb**NP', amount: '₹17.6K', img: 'assets/games/JILI/121853358-9419-300.png' },
-    { user: 'Memb**CT', amount: '₹9,800', img: 'assets/games/JILI/121856416-9549-51.png' },
-    { user: 'Memb**GA', amount: '₹3,920', img: 'assets/games/JILI/121851773-9355-224.png' },
-    { user: 'Memb**CD', amount: '₹7,840', img: 'assets/games/TB_Chess/043259154-22917-file_20260114043259121.webp' }
+    { user: 'Memb**CT', amount: '₹9800', img: 'assets/games/JILI/121856416-9549-51.png' },
+    { user: 'Memb**GA', amount: '₹3920', img: 'assets/games/JILI/121851773-9355-224.png' },
+    { user: 'Memb**CD', amount: '₹7840', img: 'assets/games/TB_Chess/043259154-22917-file_20260114043259121.webp' }
   ],
 
   categories: [
@@ -136,17 +136,17 @@ window.CLUB_DATA = {
 
   profitRanking: {
     podium: [
-      { rank: 1, name: 'Memb...47OE', amount: '₹31,360,000.00', plate: 'assets/ranks/rank1_plate-B3hqWlpn.webp', crown: 'assets/ranks/rank1_crown-C1Ebs93R.webp', top: 'assets/ranks/rank1_top-CzOgHUwc.webp', front: 'assets/ranks/rank1_front-C6Q1g4uc.webp', glow: 'assets/ranks/rank1_glow-BoG5hIKP.webp', ring: 'assets/ranks/rank1_ring_out-BNvi_79n.svg', wingA: 'assets/ranks/rank1_wing_a-D6uiupHu.webp', wingB: 'assets/ranks/rank1_wing_b-yPQjxujP.webp' },
-      { rank: 2, name: 'Memb...VY55', amount: '₹5,506,260.00', plate: 'assets/ranks/rank2_plate-VRU1cfq5.webp', crown: 'assets/ranks/rank2_crown-CAODy_Ob.webp', top: 'assets/ranks/rank23_top-ByqGdDZI.webp', front: 'assets/ranks/rank23_front-DMb3WPHO.webp', ring: 'assets/ranks/rank2_ring_out-B0JC7eRw.svg', wing: 'assets/ranks/rank2_wing-D_6kQ12C.webp' },
-      { rank: 3, name: 'Memb...EZMF', amount: '₹5,027,400.00', plate: 'assets/ranks/rank3_plate-CNwtbigr.webp', crown: 'assets/ranks/rank3_crown-jjdItpy6.webp', top: 'assets/ranks/rank23_top-ByqGdDZI.webp', front: 'assets/ranks/rank23_front-DMb3WPHO.webp', ring: 'assets/ranks/rank3_ring_out-DEZAoK9B.svg' }
+      { rank: 1, name: 'Memb...47OE', amount: '₹31360000.00', plate: 'assets/ranks/rank1_plate-B3hqWlpn.webp', crown: 'assets/ranks/rank1_crown-C1Ebs93R.webp', top: 'assets/ranks/rank1_top-CzOgHUwc.webp', front: 'assets/ranks/rank1_front-C6Q1g4uc.webp', glow: 'assets/ranks/rank1_glow-BoG5hIKP.webp', ring: 'assets/ranks/rank1_ring_out-BNvi_79n.svg', wingA: 'assets/ranks/rank1_wing_a-D6uiupHu.webp', wingB: 'assets/ranks/rank1_wing_b-yPQjxujP.webp' },
+      { rank: 2, name: 'Memb...VY55', amount: '₹5506260.00', plate: 'assets/ranks/rank2_plate-VRU1cfq5.webp', crown: 'assets/ranks/rank2_crown-CAODy_Ob.webp', top: 'assets/ranks/rank23_top-ByqGdDZI.webp', front: 'assets/ranks/rank23_front-DMb3WPHO.webp', ring: 'assets/ranks/rank2_ring_out-B0JC7eRw.svg', wing: 'assets/ranks/rank2_wing-D_6kQ12C.webp' },
+      { rank: 3, name: 'Memb...EZMF', amount: '₹5027400.00', plate: 'assets/ranks/rank3_plate-CNwtbigr.webp', crown: 'assets/ranks/rank3_crown-jjdItpy6.webp', top: 'assets/ranks/rank23_top-ByqGdDZI.webp', front: 'assets/ranks/rank23_front-DMb3WPHO.webp', ring: 'assets/ranks/rank3_ring_out-DEZAoK9B.svg' }
     ],
     list: [
-      { rank: 4, name: 'Memb...NJEL', amount: '₹4,174,800.00' },
-      { rank: 5, name: 'Memb...1ZE1', amount: '₹3,415,300.00' },
-      { rank: 6, name: 'Memb...8JCT', amount: '₹2,977,339.96' },
-      { rank: 7, name: 'Memb...AWNB', amount: '₹2,072,700.00' },
-      { rank: 8, name: 'Memb...AJGC', amount: '₹1,478,820.00' },
-      { rank: 9, name: 'Memb...OVD3', amount: '₹822,220.00' }
+      { rank: 4, name: 'Memb...NJEL', amount: '₹4174800.00' },
+      { rank: 5, name: 'Memb...1ZE1', amount: '₹3415300.00' },
+      { rank: 6, name: 'Memb...8JCT', amount: '₹2977339.96' },
+      { rank: 7, name: 'Memb...AWNB', amount: '₹2072700.00' },
+      { rank: 8, name: 'Memb...AJGC', amount: '₹1478820.00' },
+      { rank: 9, name: 'Memb...OVD3', amount: '₹822220.00' }
     ]
   },
 
@@ -161,9 +161,9 @@ window.CLUB_DATA = {
 
   promotions: [
     { id: 'p1', tab: 'Regular', title: 'Welcome to 6E.CLUB — Brand New iPhone Duo Giveaway', tag: 'Hot Event', img: 'assets/branding/062656323-248089-file_20261107062656312.webp', desc: 'Complete qualifying deposits during the event window to earn raffle tickets and win the iPhone 16 Pro Max Duo + instant bonus credits.', route: '/wallet/recharge' },
-    { id: 'p2', tab: 'Regular', title: 'UPI-QR & USDT Instant Deposit +50% Bonus', tag: 'Deposit', img: 'assets/branding/063103465-248107-file_20261107063103452.webp', desc: 'Every deposit via UPI-QR, Innate UPI-QR, PayTM, or USDT-TRC20 automatically unlocks tiered cash bonuses up to ₹15,000 daily.', route: '/wallet/recharge' },
+    { id: 'p2', tab: 'Regular', title: 'UPI-QR & USDT Instant Deposit +50% Bonus', tag: 'Deposit', img: 'assets/branding/063103465-248107-file_20261107063103452.webp', desc: 'Every deposit via UPI-QR, Innate UPI-QR, PayTM, or USDT-TRC20 automatically unlocks tiered cash bonuses up to ₹15000 daily.', route: '/wallet/recharge' },
     { id: 'p3', tab: 'Regular', title: 'Invite Friends & Earn Up to ₹500 Per Referral Chest', tag: 'Agent', img: 'assets/branding/064326364-248138-file_20261107064326352.webp', desc: 'Share your invitation code QZ54MEN and open progressive treasure chests as your invited friends complete their first deposit.', route: '/share' },
-    { id: 'p4', tab: 'Mystery', title: 'Lucky Deposit Wheel — Win Up to ₹324,900', tag: 'Mystery', img: 'assets/banners/080850174-227625-file_20261101080850165.webp', desc: 'Deposit ₹500, ₹3,000, ₹5,000, or ₹10,000 to claim Silver, Gold, Diamond & Special Wheel spins guaranteed to win cash or devices.', route: '/rechargeTurntable' },
+    { id: 'p4', tab: 'Mystery', title: 'Lucky Deposit Wheel — Win Up to ₹324900', tag: 'Mystery', img: 'assets/banners/080850174-227625-file_20261101080850165.webp', desc: 'Deposit ₹500, ₹3000, ₹5000, or ₹10000 to claim Silver, Gold, Diamond & Special Wheel spins guaranteed to win cash or devices.', route: '/rechargeTurntable' },
     { id: 'p5', tab: 'Mystery', title: 'Championship Jackpot Profit Ranking Pool', tag: 'Jackpot', img: 'assets/banners/080209355-227609-file_20261101080209349.webp', desc: 'Top winners on Daily, Weekly, and Monthly leaderboards share 1.4% of platform betting volume automatically.', route: '/ranking' },
     { id: 'p6', tab: 'Piggy Bank', title: 'Daily VIP Rebate & Piggy Bank Cashback', tag: 'Piggy Bank', img: 'assets/banners/080235096-227611-file_20261101080235066.webp', desc: 'Level up through VIP0 to VIP12 to unlock higher daily withdrawal limits, fee-free transfers, level-up bonuses, and monthly VIP rewards.', route: '/vip' }
   ],
@@ -175,9 +175,9 @@ window.CLUB_DATA = {
     { amount: 500, bonus: 68, label: '₹500', badge: '+68' },
     { amount: 600, bonus: 68, label: '₹600', badge: '+68' },
     { amount: 700, bonus: 68, label: '₹700', badge: '+68' },
-    { amount: 1500, bonus: 118, label: '₹1,500', badge: '+118' },
-    { amount: 3000, bonus: 228, label: '₹3,000', badge: '+228' },
-    { amount: 5000, bonus: 228, label: '₹5,000', badge: '+228' }
+    { amount: 1500, bonus: 118, label: '₹1500', badge: '+118' },
+    { amount: 3000, bonus: 228, label: '₹3000', badge: '+228' },
+    { amount: 5000, bonus: 228, label: '₹5000', badge: '+228' }
   ],
 
   depositChannels: [
@@ -197,10 +197,10 @@ window.CLUB_DATA = {
   ],
 
   wheelTiers: [
-    { id: 'silver', label: 'Up to ₹324,900', minDep: 500, icon: 'assets/theme/common/rechargeWheel/silver_icon-9b2d2695.webp', wheelImg: 'assets/theme/common/rechargeWheel/silver-37f9a48c.webp', locked: false, themeColor: '#8cb3ff', prizes: ['₹6', 'Silver Spin X1', '₹58', 'Fold Phone', '₹188', '₹324,900', '₹18', '₹888'] },
-    { id: 'gold', label: 'Up to ₹324,900', minDep: 3000, icon: 'assets/theme/common/rechargeWheel/gold_icon-daa43809.webp', wheelImg: 'assets/theme/common/rechargeWheel/gold-eed3a2ce.webp', locked: false, themeColor: '#ffcc7e', prizes: ['₹38', 'Gold Spin X1', '₹188', 'iPhone 16', '₹888', '₹324,900', '₹68', '₹2,888'] },
-    { id: 'diamond', label: 'Up to ₹324,900', minDep: 5000, icon: 'assets/theme/common/rechargeWheel/diamond_icon-47ffce1e.webp', wheelImg: 'assets/theme/common/rechargeWheel/diamond-cd6e5c25.webp', locked: false, themeColor: '#b78cff', prizes: ['₹88', 'Diamond Spin', '₹588', 'MacBook', '₹1,888', '₹324,900', '₹288', '₹8,888'] },
-    { id: 'special', label: 'Special Wheel', minDep: 10000, icon: 'assets/theme/common/rechargeWheel/special_icon-d17dafcc.webp', wheelImg: 'assets/theme/common/rechargeWheel/special-1163d8c5.webp', locked: true, themeColor: '#ff7070', prizes: ['₹188', 'Grand Jackpot', '₹1,888', 'iPhone Duo', '₹8,888', '₹324,900', '₹588', '₹18,888'] }
+    { id: 'silver', label: 'Up to ₹324900', minDep: 500, icon: 'assets/theme/common/rechargeWheel/silver_icon-9b2d2695.webp', wheelImg: 'assets/theme/common/rechargeWheel/silver-37f9a48c.webp', locked: false, themeColor: '#8cb3ff', prizes: ['₹6', 'Silver Spin X1', '₹58', 'Fold Phone', '₹188', '₹324900', '₹18', '₹888'] },
+    { id: 'gold', label: 'Up to ₹324900', minDep: 3000, icon: 'assets/theme/common/rechargeWheel/gold_icon-daa43809.webp', wheelImg: 'assets/theme/common/rechargeWheel/gold-eed3a2ce.webp', locked: false, themeColor: '#ffcc7e', prizes: ['₹38', 'Gold Spin X1', '₹188', 'iPhone 16', '₹888', '₹324900', '₹68', '₹2888'] },
+    { id: 'diamond', label: 'Up to ₹324900', minDep: 5000, icon: 'assets/theme/common/rechargeWheel/diamond_icon-47ffce1e.webp', wheelImg: 'assets/theme/common/rechargeWheel/diamond-cd6e5c25.webp', locked: false, themeColor: '#b78cff', prizes: ['₹88', 'Diamond Spin', '₹588', 'MacBook', '₹1888', '₹324900', '₹288', '₹8888'] },
+    { id: 'special', label: 'Special Wheel', minDep: 10000, icon: 'assets/theme/common/rechargeWheel/special_icon-d17dafcc.webp', wheelImg: 'assets/theme/common/rechargeWheel/special-1163d8c5.webp', locked: true, themeColor: '#ff7070', prizes: ['₹188', 'Grand Jackpot', '₹1888', 'iPhone Duo', '₹8888', '₹324900', '₹588', '₹18888'] }
   ],
 
   earnStats: {
@@ -261,7 +261,7 @@ window.CLUB_DATA = {
       levelReward: levelBonus[lv],
       monthlyReward: monthlyBonus[lv],
       rebateRate: (0.05 + lv * 0.05).toFixed(2) + '%',
-      dailyLimit: lv === 0 ? '∞' : `₹${(lv * 50000).toLocaleString('en-IN')}`,
+      dailyLimit: lv === 0 ? '∞' : `₹${lv * 50000}`,
       freeTx: lv === 0 ? 0 : lv + 2
     };
   }),

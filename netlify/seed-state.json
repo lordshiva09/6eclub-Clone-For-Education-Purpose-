@@ -7,8 +7,8 @@
       "uid": "155885",
       "nickname": "MemberNNG0DA0S",
       "vipLevel": 0,
-      "balance": 668.81,
-      "withdrawable": 668.81,
+      "balance": 633.09,
+      "withdrawable": 633.09,
       "inviteCode": "QZ54MEN",
       "bankCard": {
         "bankName": "JIO PAYMENTS BANK LIMITED",
@@ -42,21 +42,48 @@
     "selectedWdAccountId": "",
     "withdrawalHistory": [
       {
-        "id": "WD261202317327613kHm",
-        "time": "2026-12-03 10:34:58",
-        "cash": 26500,
-        "method": "USDT",
-        "status": "Processing",
+        "id": "WD261205565787227kHm",
+        "time": "2026-12-06 15:00:53",
+        "cash": 28000,
+        "method": "BankCard",
+        "status": "Completed",
         "daysAgo": 0,
+        "ledgerKey": "wd_2026-12-05"
+      },
+      {
+        "id": "WD261204930518721kHm",
+        "time": "2026-12-05 18:19:00",
+        "cash": 27000,
+        "method": "USDT",
+        "status": "Completed",
+        "daysAgo": 1,
+        "ledgerKey": "wd_2026-12-04"
+      },
+      {
+        "id": "WD261203890739888kHm",
+        "time": "2026-12-04 18:50:06",
+        "cash": 28000,
+        "method": "BankCard",
+        "status": "Completed",
+        "daysAgo": 2,
+        "ledgerKey": "wd_2026-12-03"
+      },
+      {
+        "id": "WD261202699644812kHm",
+        "time": "2026-12-03 18:33:11",
+        "cash": 33000,
+        "method": "BankCard",
+        "status": "Completed",
+        "daysAgo": 3,
         "ledgerKey": "wd_2026-12-02"
       },
       {
         "id": "WD261201288955792kHm",
         "time": "2026-12-02 19:13:55",
-        "cash": 28500,
+        "cash": 29000,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 1,
+        "daysAgo": 4,
         "ledgerKey": "wd_2026-12-01"
       },
       {
@@ -65,34 +92,34 @@
         "cash": 26000,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 2,
+        "daysAgo": 5,
         "ledgerKey": "wd_2026-11-30"
       },
       {
         "id": "WD261129668390467kHm",
         "time": "2026-11-30 18:42:21",
-        "cash": 28000,
+        "cash": 21000,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 3,
+        "daysAgo": 6,
         "ledgerKey": "wd_2026-11-29"
       },
       {
         "id": "WD261128286366585kHm",
         "time": "2026-11-29 18:35:24",
-        "cash": 25000,
+        "cash": 20000,
         "method": "USDT",
         "status": "Completed",
-        "daysAgo": 4,
+        "daysAgo": 7,
         "ledgerKey": "wd_2026-11-28"
       },
       {
         "id": "WD261127171615417kHm",
         "time": "2026-11-28 19:02:15",
-        "cash": 27500,
+        "cash": 32000,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 5,
+        "daysAgo": 8,
         "ledgerKey": "wd_2026-11-27"
       },
       {
@@ -101,7 +128,7 @@
         "cash": 28000,
         "method": "USDT",
         "status": "Completed",
-        "daysAgo": 6,
+        "daysAgo": 9,
         "ledgerKey": "wd_2026-11-26"
       },
       {
@@ -110,25 +137,25 @@
         "cash": 25000,
         "method": "USDT",
         "status": "Completed",
-        "daysAgo": 7,
+        "daysAgo": 10,
         "ledgerKey": "wd_2026-11-25"
       },
       {
         "id": "WD261124274762012kHm",
         "time": "2026-11-25 18:17:43",
-        "cash": 29000,
+        "cash": 21000,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 8,
+        "daysAgo": 11,
         "ledgerKey": "wd_2026-11-24"
       },
       {
         "id": "WD261123393183085kHm",
         "time": "2026-11-24 19:00:30",
-        "cash": 27000,
+        "cash": 27500,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 9,
+        "daysAgo": 12,
         "ledgerKey": "wd_2026-11-23"
       },
       {
@@ -137,97 +164,97 @@
         "cash": 28000,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 10,
+        "daysAgo": 13,
         "ledgerKey": "wd_2026-11-22"
       },
       {
         "id": "WD261121496357512kHm",
         "time": "2026-11-22 17:50:08",
-        "cash": 28000,
+        "cash": 27500,
         "method": "USDT",
         "status": "Completed",
-        "daysAgo": 11,
+        "daysAgo": 14,
         "ledgerKey": "wd_2026-11-21"
       },
       {
         "id": "WD261120803554989kHm",
         "time": "2026-11-21 19:12:11",
-        "cash": 26000,
+        "cash": 26500,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 12,
+        "daysAgo": 15,
         "ledgerKey": "wd_2026-11-20"
       },
       {
         "id": "WD261119654678300kHm",
         "time": "2026-11-20 19:03:35",
-        "cash": 25500,
+        "cash": 33500,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 13,
+        "daysAgo": 16,
         "ledgerKey": "wd_2026-11-19"
       },
       {
         "id": "WD261118549398656kHm",
         "time": "2026-11-19 18:52:58",
-        "cash": 28000,
+        "cash": 21000,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 14,
+        "daysAgo": 17,
         "ledgerKey": "wd_2026-11-18"
       },
       {
         "id": "WD261117714878765kHm",
         "time": "2026-11-18 18:22:53",
-        "cash": 28500,
+        "cash": 28000,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 15,
+        "daysAgo": 18,
         "ledgerKey": "wd_2026-11-17"
       },
       {
         "id": "WD261116534763992kHm",
         "time": "2026-11-17 19:09:13",
-        "cash": 26000,
+        "cash": 20500,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 16,
+        "daysAgo": 19,
         "ledgerKey": "wd_2026-11-16"
       },
       {
         "id": "WD261115553336118kHm",
         "time": "2026-11-16 18:01:59",
-        "cash": 25000,
+        "cash": 26000,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 17,
+        "daysAgo": 20,
         "ledgerKey": "wd_2026-11-15"
       },
       {
         "id": "WD261114991615224kHm",
         "time": "2026-11-15 18:42:08",
-        "cash": 28000,
+        "cash": 27500,
         "method": "USDT",
         "status": "Completed",
-        "daysAgo": 18,
+        "daysAgo": 21,
         "ledgerKey": "wd_2026-11-14"
       },
       {
         "id": "WD261113213961336kHm",
         "time": "2026-11-14 17:58:30",
-        "cash": 28000,
+        "cash": 33000,
         "method": "USDT",
         "status": "Completed",
-        "daysAgo": 19,
+        "daysAgo": 22,
         "ledgerKey": "wd_2026-11-13"
       },
       {
         "id": "WD261112718355778kHm",
         "time": "2026-11-13 18:38:38",
-        "cash": 29000,
+        "cash": 34000,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 20,
+        "daysAgo": 23,
         "ledgerKey": "wd_2026-11-12"
       },
       {
@@ -236,7 +263,7 @@
         "cash": 25500,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 21,
+        "daysAgo": 24,
         "ledgerKey": "wd_2026-11-11"
       },
       {
@@ -245,7 +272,7 @@
         "cash": 25500,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 22,
+        "daysAgo": 25,
         "ledgerKey": "wd_2026-11-10"
       },
       {
@@ -254,7 +281,7 @@
         "cash": 29000,
         "method": "BankCard",
         "status": "Completed",
-        "daysAgo": 23,
+        "daysAgo": 26,
         "ledgerKey": "wd_2026-11-09"
       }
     ],
@@ -263,8 +290,122 @@
       {
         "type": "Withdraw",
         "category": "Expense",
-        "time": "2026-12-03 10:34:58",
-        "change": "-26500",
+        "time": "2026-12-06 15:00:53",
+        "change": "-28000",
+        "balance": "633.09",
+        "isIncome": false,
+        "ledgerKey": "wd_2026-12-05"
+      },
+      {
+        "type": "Bonus Deposit",
+        "category": "Income",
+        "time": "2026-12-06 13:49:40",
+        "change": "+15000",
+        "balance": "28633.09",
+        "note": "ads funds",
+        "isIncome": true,
+        "ledgerKey": "ads_2026-12-05"
+      },
+      {
+        "type": "Bonus Deposit",
+        "category": "Income",
+        "time": "2026-12-06 11:48:20",
+        "change": "+8100",
+        "balance": "13633.09",
+        "note": "daily salary",
+        "isIncome": true,
+        "ledgerKey": "salary_2026-12-05"
+      },
+      {
+        "type": "Send Commission",
+        "category": "Income",
+        "time": "2026-12-06 01:16:43",
+        "change": "+5232.80",
+        "balance": "5533.09",
+        "isIncome": true,
+        "ledgerKey": "comm_2026-12-05"
+      },
+      {
+        "type": "Withdraw",
+        "category": "Expense",
+        "time": "2026-12-05 18:19:00",
+        "change": "-27000",
+        "balance": "300.29",
+        "isIncome": false,
+        "ledgerKey": "wd_2026-12-04"
+      },
+      {
+        "type": "Bonus Deposit",
+        "category": "Income",
+        "time": "2026-12-05 13:54:54",
+        "change": "+13000",
+        "balance": "27300.29",
+        "note": "ads funds",
+        "isIncome": true,
+        "ledgerKey": "ads_2026-12-04"
+      },
+      {
+        "type": "Bonus Deposit",
+        "category": "Income",
+        "time": "2026-12-05 12:19:51",
+        "change": "+8100",
+        "balance": "14300.29",
+        "note": "daily salary",
+        "isIncome": true,
+        "ledgerKey": "salary_2026-12-04"
+      },
+      {
+        "type": "Send Commission",
+        "category": "Income",
+        "time": "2026-12-05 01:22:44",
+        "change": "+5949.82",
+        "balance": "6200.29",
+        "isIncome": true,
+        "ledgerKey": "comm_2026-12-04"
+      },
+      {
+        "type": "Withdraw",
+        "category": "Expense",
+        "time": "2026-12-04 18:50:06",
+        "change": "-28000",
+        "balance": "250.47",
+        "isIncome": false,
+        "ledgerKey": "wd_2026-12-03"
+      },
+      {
+        "type": "Bonus Deposit",
+        "category": "Income",
+        "time": "2026-12-04 13:59:28",
+        "change": "+15000",
+        "balance": "28250.47",
+        "note": "ads funds",
+        "isIncome": true,
+        "ledgerKey": "ads_2026-12-03"
+      },
+      {
+        "type": "Bonus Deposit",
+        "category": "Income",
+        "time": "2026-12-04 11:28:08",
+        "change": "+8100",
+        "balance": "13250.47",
+        "note": "daily salary",
+        "isIncome": true,
+        "ledgerKey": "salary_2026-12-03"
+      },
+      {
+        "type": "Send Commission",
+        "category": "Income",
+        "time": "2026-12-04 01:13:38",
+        "change": "+4481.66",
+        "balance": "5150.47",
+        "isIncome": true,
+        "ledgerKey": "comm_2026-12-03"
+      },
+      {
+        "type": "Withdraw",
+        "category": "Expense",
+        "time": "2026-12-03 18:33:11",
+        "change": "-33000",
         "balance": "668.81",
         "isIncome": false,
         "ledgerKey": "wd_2026-12-02"
@@ -272,9 +413,9 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-12-03 08:05:19",
-        "change": "+13000",
-        "balance": "27168.81",
+        "time": "2026-12-03 14:12:21",
+        "change": "+15000",
+        "balance": "33668.81",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-12-02"
@@ -282,9 +423,9 @@
       {
         "type": "Bonus Deposit",
         "category": "Income",
-        "time": "2026-12-03 07:07:20",
-        "change": "+8100",
-        "balance": "14168.81",
+        "time": "2026-12-03 12:31:16",
+        "change": "+13000",
+        "balance": "18668.81",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-12-02"
@@ -292,9 +433,9 @@
       {
         "type": "Send Commission",
         "category": "Income",
-        "time": "2026-12-03 00:13:40",
+        "time": "2026-12-03 00:30:14",
         "change": "+5348.28",
-        "balance": "6068.81",
+        "balance": "5668.81",
         "isIncome": true,
         "ledgerKey": "comm_2026-12-02"
       },
@@ -302,8 +443,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-12-02 19:13:55",
-        "change": "-28500",
-        "balance": "720.53",
+        "change": "-29000",
+        "balance": "320.53",
         "isIncome": false,
         "ledgerKey": "wd_2026-12-01"
       },
@@ -312,7 +453,7 @@
         "category": "Income",
         "time": "2026-12-02 14:08:55",
         "change": "+15000",
-        "balance": "29220.53",
+        "balance": "29320.53",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-12-01"
@@ -322,7 +463,7 @@
         "category": "Income",
         "time": "2026-12-02 12:33:34",
         "change": "+8100",
-        "balance": "14220.53",
+        "balance": "14320.53",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-12-01"
@@ -332,7 +473,7 @@
         "category": "Income",
         "time": "2026-12-02 01:02:04",
         "change": "+5841.50",
-        "balance": "6120.53",
+        "balance": "6220.53",
         "isIncome": true,
         "ledgerKey": "comm_2026-12-01"
       },
@@ -341,7 +482,7 @@
         "category": "Expense",
         "time": "2026-12-01 18:08:37",
         "change": "-26000",
-        "balance": "279.03",
+        "balance": "379.03",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-30"
       },
@@ -350,7 +491,7 @@
         "category": "Income",
         "time": "2026-12-01 13:58:23",
         "change": "+13000",
-        "balance": "26279.03",
+        "balance": "26379.03",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-30"
@@ -360,7 +501,7 @@
         "category": "Income",
         "time": "2026-12-01 11:46:31",
         "change": "+8100",
-        "balance": "13279.03",
+        "balance": "13379.03",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-30"
@@ -370,7 +511,7 @@
         "category": "Income",
         "time": "2026-12-01 01:17:29",
         "change": "+4706.29",
-        "balance": "5179.03",
+        "balance": "5279.03",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-30"
       },
@@ -378,8 +519,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-30 18:42:21",
-        "change": "-28000",
-        "balance": "472.74",
+        "change": "-21000",
+        "balance": "572.74",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-29"
       },
@@ -387,8 +528,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-30 14:07:23",
-        "change": "+14000",
-        "balance": "28472.74",
+        "change": "+10000",
+        "balance": "21572.74",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-29"
@@ -397,8 +538,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-30 12:57:07",
-        "change": "+8100",
-        "balance": "14472.74",
+        "change": "+5100",
+        "balance": "11572.74",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-29"
@@ -408,7 +549,7 @@
         "category": "Income",
         "time": "2026-11-30 00:27:02",
         "change": "+5990.24",
-        "balance": "6372.74",
+        "balance": "6472.74",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-29"
       },
@@ -416,8 +557,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-29 18:35:24",
-        "change": "-25000",
-        "balance": "382.50",
+        "change": "-20000",
+        "balance": "482.50",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-28"
       },
@@ -425,8 +566,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-29 14:18:54",
-        "change": "+12000",
-        "balance": "25382.50",
+        "change": "+10000",
+        "balance": "20482.50",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-28"
@@ -435,8 +576,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-29 12:21:52",
-        "change": "+8100",
-        "balance": "13382.50",
+        "change": "+5100",
+        "balance": "10482.50",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-28"
@@ -446,7 +587,7 @@
         "category": "Income",
         "time": "2026-11-29 01:06:29",
         "change": "+4589.08",
-        "balance": "5282.50",
+        "balance": "5382.50",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-28"
       },
@@ -454,8 +595,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-28 19:02:15",
-        "change": "-27500",
-        "balance": "693.42",
+        "change": "-32000",
+        "balance": "793.42",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-27"
       },
@@ -464,7 +605,7 @@
         "category": "Income",
         "time": "2026-11-28 14:18:22",
         "change": "+15000",
-        "balance": "28193.42",
+        "balance": "32793.42",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-27"
@@ -473,8 +614,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-28 11:29:11",
-        "change": "+8100",
-        "balance": "13193.42",
+        "change": "+13000",
+        "balance": "17793.42",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-27"
@@ -484,7 +625,7 @@
         "category": "Income",
         "time": "2026-11-28 00:30:42",
         "change": "+4402.87",
-        "balance": "5093.42",
+        "balance": "4793.42",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-27"
       },
@@ -493,7 +634,7 @@
         "category": "Expense",
         "time": "2026-11-27 18:50:59",
         "change": "-28000",
-        "balance": "690.55",
+        "balance": "390.55",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-26"
       },
@@ -502,7 +643,7 @@
         "category": "Income",
         "time": "2026-11-27 13:58:33",
         "change": "+14000",
-        "balance": "28690.55",
+        "balance": "28390.55",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-26"
@@ -512,7 +653,7 @@
         "category": "Income",
         "time": "2026-11-27 12:10:19",
         "change": "+8100",
-        "balance": "14690.55",
+        "balance": "14390.55",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-26"
@@ -522,7 +663,7 @@
         "category": "Income",
         "time": "2026-11-27 00:19:12",
         "change": "+5738.97",
-        "balance": "6590.55",
+        "balance": "6290.55",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-26"
       },
@@ -531,7 +672,7 @@
         "category": "Expense",
         "time": "2026-11-26 19:12:16",
         "change": "-25000",
-        "balance": "851.58",
+        "balance": "551.58",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-25"
       },
@@ -540,7 +681,7 @@
         "category": "Income",
         "time": "2026-11-26 14:07:19",
         "change": "+12000",
-        "balance": "25851.58",
+        "balance": "25551.58",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-25"
@@ -550,7 +691,7 @@
         "category": "Income",
         "time": "2026-11-26 11:18:12",
         "change": "+8100",
-        "balance": "13851.58",
+        "balance": "13551.58",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-25"
@@ -560,7 +701,7 @@
         "category": "Income",
         "time": "2026-11-26 00:40:52",
         "change": "+4778.79",
-        "balance": "5751.58",
+        "balance": "5451.58",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-25"
       },
@@ -568,8 +709,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-25 18:17:43",
-        "change": "-29000",
-        "balance": "972.79",
+        "change": "-21000",
+        "balance": "672.79",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-24"
       },
@@ -577,8 +718,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-25 14:16:09",
-        "change": "+15000",
-        "balance": "29972.79",
+        "change": "+10000",
+        "balance": "21672.79",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-24"
@@ -587,8 +728,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-25 12:55:37",
-        "change": "+8100",
-        "balance": "14972.79",
+        "change": "+5100",
+        "balance": "11672.79",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-24"
@@ -598,7 +739,7 @@
         "category": "Income",
         "time": "2026-11-25 00:45:15",
         "change": "+5986.93",
-        "balance": "6872.79",
+        "balance": "6572.79",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-24"
       },
@@ -606,8 +747,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-24 19:00:30",
-        "change": "-27000",
-        "balance": "885.86",
+        "change": "-27500",
+        "balance": "585.86",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-23"
       },
@@ -616,7 +757,7 @@
         "category": "Income",
         "time": "2026-11-24 14:14:15",
         "change": "+15000",
-        "balance": "27885.86",
+        "balance": "28085.86",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-23"
@@ -626,7 +767,7 @@
         "category": "Income",
         "time": "2026-11-24 12:36:36",
         "change": "+8100",
-        "balance": "12885.86",
+        "balance": "13085.86",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-23"
@@ -636,7 +777,7 @@
         "category": "Income",
         "time": "2026-11-24 00:44:00",
         "change": "+4504.72",
-        "balance": "4785.86",
+        "balance": "4985.86",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-23"
       },
@@ -645,7 +786,7 @@
         "category": "Expense",
         "time": "2026-11-23 19:17:03",
         "change": "-28000",
-        "balance": "281.14",
+        "balance": "481.14",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-22"
       },
@@ -654,7 +795,7 @@
         "category": "Income",
         "time": "2026-11-23 14:22:28",
         "change": "+15000",
-        "balance": "28281.14",
+        "balance": "28481.14",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-22"
@@ -664,7 +805,7 @@
         "category": "Income",
         "time": "2026-11-23 13:09:41",
         "change": "+8100",
-        "balance": "13281.14",
+        "balance": "13481.14",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-22"
@@ -674,7 +815,7 @@
         "category": "Income",
         "time": "2026-11-23 00:44:48",
         "change": "+4654.38",
-        "balance": "5181.14",
+        "balance": "5381.14",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-22"
       },
@@ -682,8 +823,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-22 17:50:08",
-        "change": "-28000",
-        "balance": "526.76",
+        "change": "-27500",
+        "balance": "726.76",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-21"
       },
@@ -692,7 +833,7 @@
         "category": "Income",
         "time": "2026-11-22 13:51:54",
         "change": "+15000",
-        "balance": "28526.76",
+        "balance": "28226.76",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-21"
@@ -702,7 +843,7 @@
         "category": "Income",
         "time": "2026-11-22 12:54:17",
         "change": "+8100",
-        "balance": "13526.76",
+        "balance": "13226.76",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-21"
@@ -712,7 +853,7 @@
         "category": "Income",
         "time": "2026-11-22 00:36:42",
         "change": "+4451.56",
-        "balance": "5426.76",
+        "balance": "5126.76",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-21"
       },
@@ -720,8 +861,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-21 19:12:11",
-        "change": "-26000",
-        "balance": "975.20",
+        "change": "-26500",
+        "balance": "675.20",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-20"
       },
@@ -730,7 +871,7 @@
         "category": "Income",
         "time": "2026-11-21 14:04:24",
         "change": "+13000",
-        "balance": "26975.20",
+        "balance": "27175.20",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-20"
@@ -740,7 +881,7 @@
         "category": "Income",
         "time": "2026-11-21 12:50:25",
         "change": "+8100",
-        "balance": "13975.20",
+        "balance": "14175.20",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-20"
@@ -750,7 +891,7 @@
         "category": "Income",
         "time": "2026-11-21 01:20:00",
         "change": "+5359.22",
-        "balance": "5875.20",
+        "balance": "6075.20",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-20"
       },
@@ -758,8 +899,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-20 19:03:35",
-        "change": "-25500",
-        "balance": "515.98",
+        "change": "-33500",
+        "balance": "715.98",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-19"
       },
@@ -767,8 +908,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-20 13:52:38",
-        "change": "+12000",
-        "balance": "26015.98",
+        "change": "+15000",
+        "balance": "34215.98",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-19"
@@ -777,8 +918,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-20 13:13:43",
-        "change": "+8100",
-        "balance": "14015.98",
+        "change": "+13000",
+        "balance": "19215.98",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-19"
@@ -788,7 +929,7 @@
         "category": "Income",
         "time": "2026-11-20 00:20:46",
         "change": "+5253.21",
-        "balance": "5915.98",
+        "balance": "6215.98",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-19"
       },
@@ -796,8 +937,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-19 18:52:58",
-        "change": "-28000",
-        "balance": "662.77",
+        "change": "-21000",
+        "balance": "962.77",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-18"
       },
@@ -805,8 +946,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-19 14:21:36",
-        "change": "+14000",
-        "balance": "28662.77",
+        "change": "+10000",
+        "balance": "21962.77",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-18"
@@ -815,8 +956,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-19 11:28:06",
-        "change": "+8100",
-        "balance": "14662.77",
+        "change": "+5100",
+        "balance": "11962.77",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-18"
@@ -826,7 +967,7 @@
         "category": "Income",
         "time": "2026-11-19 01:06:09",
         "change": "+5986.17",
-        "balance": "6562.77",
+        "balance": "6862.77",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-18"
       },
@@ -834,8 +975,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-18 18:22:53",
-        "change": "-28500",
-        "balance": "576.60",
+        "change": "-28000",
+        "balance": "876.60",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-17"
       },
@@ -844,7 +985,7 @@
         "category": "Income",
         "time": "2026-11-18 14:07:08",
         "change": "+15000",
-        "balance": "29076.60",
+        "balance": "28876.60",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-17"
@@ -854,7 +995,7 @@
         "category": "Income",
         "time": "2026-11-18 11:38:59",
         "change": "+8100",
-        "balance": "14076.60",
+        "balance": "13876.60",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-17"
@@ -864,7 +1005,7 @@
         "category": "Income",
         "time": "2026-11-18 01:20:49",
         "change": "+5222.27",
-        "balance": "5976.60",
+        "balance": "5776.60",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-17"
       },
@@ -872,8 +1013,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-17 19:09:13",
-        "change": "-26000",
-        "balance": "754.33",
+        "change": "-20500",
+        "balance": "554.33",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-16"
       },
@@ -881,8 +1022,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-17 14:01:24",
-        "change": "+12000",
-        "balance": "26754.33",
+        "change": "+10000",
+        "balance": "21054.33",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-16"
@@ -891,8 +1032,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-17 13:06:23",
-        "change": "+8100",
-        "balance": "14754.33",
+        "change": "+5100",
+        "balance": "11054.33",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-16"
@@ -902,7 +1043,7 @@
         "category": "Income",
         "time": "2026-11-17 01:02:23",
         "change": "+5679.28",
-        "balance": "6654.33",
+        "balance": "5954.33",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-16"
       },
@@ -910,8 +1051,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-16 18:01:59",
-        "change": "-25000",
-        "balance": "975.05",
+        "change": "-26000",
+        "balance": "275.05",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-15"
       },
@@ -920,7 +1061,7 @@
         "category": "Income",
         "time": "2026-11-16 14:04:07",
         "change": "+13000",
-        "balance": "25975.05",
+        "balance": "26275.05",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-15"
@@ -930,7 +1071,7 @@
         "category": "Income",
         "time": "2026-11-16 11:32:01",
         "change": "+8100",
-        "balance": "12975.05",
+        "balance": "13275.05",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-15"
@@ -940,7 +1081,7 @@
         "category": "Income",
         "time": "2026-11-16 00:59:55",
         "change": "+4433.85",
-        "balance": "4875.05",
+        "balance": "5175.05",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-15"
       },
@@ -948,8 +1089,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-15 18:42:08",
-        "change": "-28000",
-        "balance": "441.20",
+        "change": "-27500",
+        "balance": "741.20",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-14"
       },
@@ -958,7 +1099,7 @@
         "category": "Income",
         "time": "2026-11-15 14:01:23",
         "change": "+14000",
-        "balance": "28441.20",
+        "balance": "28241.20",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-14"
@@ -968,7 +1109,7 @@
         "category": "Income",
         "time": "2026-11-15 11:35:51",
         "change": "+8100",
-        "balance": "14441.20",
+        "balance": "14241.20",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-14"
@@ -978,7 +1119,7 @@
         "category": "Income",
         "time": "2026-11-15 01:07:03",
         "change": "+5867.55",
-        "balance": "6341.20",
+        "balance": "6141.20",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-14"
       },
@@ -986,8 +1127,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-14 17:58:30",
-        "change": "-28000",
-        "balance": "473.65",
+        "change": "-33000",
+        "balance": "273.65",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-13"
       },
@@ -996,7 +1137,7 @@
         "category": "Income",
         "time": "2026-11-14 14:22:45",
         "change": "+15000",
-        "balance": "28473.65",
+        "balance": "33273.65",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-13"
@@ -1005,8 +1146,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-14 11:28:30",
-        "change": "+8100",
-        "balance": "13473.65",
+        "change": "+13000",
+        "balance": "18273.65",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-13"
@@ -1016,7 +1157,7 @@
         "category": "Income",
         "time": "2026-11-14 01:14:53",
         "change": "+5008.68",
-        "balance": "5373.65",
+        "balance": "5273.65",
         "isIncome": true,
         "ledgerKey": "comm_2026-11-13"
       },
@@ -1024,8 +1165,8 @@
         "type": "Withdraw",
         "category": "Expense",
         "time": "2026-11-13 18:38:38",
-        "change": "-29000",
-        "balance": "364.97",
+        "change": "-34000",
+        "balance": "264.97",
         "isIncome": false,
         "ledgerKey": "wd_2026-11-12"
       },
@@ -1034,7 +1175,7 @@
         "category": "Income",
         "time": "2026-11-13 13:53:16",
         "change": "+15000",
-        "balance": "29364.97",
+        "balance": "34264.97",
         "note": "ads funds",
         "isIncome": true,
         "ledgerKey": "ads_2026-11-12"
@@ -1043,8 +1184,8 @@
         "type": "Bonus Deposit",
         "category": "Income",
         "time": "2026-11-13 13:05:38",
-        "change": "+8100",
-        "balance": "14364.97",
+        "change": "+13000",
+        "balance": "19264.97",
         "note": "daily salary",
         "isIncome": true,
         "ledgerKey": "salary_2026-11-12"
@@ -1354,7 +1495,7 @@
     "wingoLastDrawTs": 1794402089737,
     "claimedMilestones": [],
     "language": "EN",
-    "ledgerSchemaVersion": 4,
+    "ledgerSchemaVersion": 5,
     "settledReportDates": [
       "2026-11-09",
       "2026-11-10",
@@ -1379,7 +1520,10 @@
       "2026-11-29",
       "2026-11-30",
       "2026-12-01",
-      "2026-12-02"
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05"
     ]
   }
 }
