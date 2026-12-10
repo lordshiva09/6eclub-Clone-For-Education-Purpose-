@@ -852,9 +852,9 @@
         <div class="adm-chip-list" style="margin-bottom:12px;">
           <button class="adm-chip" data-bal-preset="100" type="button">+₹100</button>
           <button class="adm-chip" data-bal-preset="500" type="button">+₹500</button>
-          <button class="adm-chip" data-bal-preset="1000" type="button">+₹1000</button>
-          <button class="adm-chip" data-bal-preset="5000" type="button">+₹5000</button>
-          <button class="adm-chip" data-bal-preset="15000" type="button">+₹15000</button>
+          <button class="adm-chip" data-bal-preset="1000" type="button">+₹1,000</button>
+          <button class="adm-chip" data-bal-preset="5000" type="button">+₹5,000</button>
+          <button class="adm-chip" data-bal-preset="15000" type="button">+₹15,000</button>
         </div>
         <div class="adm-grid-3" style="margin-bottom:12px;">
           <div class="adm-field">
@@ -944,7 +944,7 @@
 
       function fmtMoney(n) {
         const num = Number(n || 0);
-        return '₹' + num.toFixed(2);
+        return '₹' + num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
 
       function showToast(msg, isErr) {
@@ -982,9 +982,9 @@
             { amount: 500, bonus: 68, label: '₹500', badge: '+68' },
             { amount: 600, bonus: 68, label: '₹600', badge: '+68' },
             { amount: 700, bonus: 68, label: '₹700', badge: '+68' },
-            { amount: 1500, bonus: 118, label: '₹1500', badge: '+118' },
-            { amount: 3000, bonus: 228, label: '₹3000', badge: '+228' },
-            { amount: 5000, bonus: 228, label: '₹5000', badge: '+228' }
+            { amount: 1500, bonus: 118, label: '₹1,500', badge: '+118' },
+            { amount: 3000, bonus: 228, label: '₹3,000', badge: '+228' },
+            { amount: 5000, bonus: 228, label: '₹5,000', badge: '+228' }
           ],
           channels: CHANNEL_ICON_CHOICES.map((c, idx) => ({
             id: c.label.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
@@ -1461,7 +1461,7 @@
             return {
               amount: amt,
               bonus,
-              label: (p.label || '').trim() || ('₹' + Math.round(amt)),
+              label: (p.label || '').trim() || ('₹' + amt.toLocaleString('en-IN')),
               badge: p.badge !== undefined ? String(p.badge).trim() : (bonus > 0 ? '+' + bonus : '')
             };
           })
@@ -1574,7 +1574,7 @@
       document.getElementById('add-dep-preset-btn').addEventListener('click', () => {
         readDepositDraftInputs();
         depositDraftDirty = true;
-        draftDepositPresets.push({ amount: 1000, bonus: 100, label: '₹1000', badge: '+100' });
+        draftDepositPresets.push({ amount: 1000, bonus: 100, label: '₹1,000', badge: '+100' });
         renderDepositPresetsList();
       });
       document.getElementById('add-dep-ch-btn').addEventListener('click', () => {

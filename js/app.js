@@ -50,7 +50,7 @@
   }
 
   function fmtMoney(n) {
-    return '₹' + Number(n || 0).toFixed(2);
+    return '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   function nowStr() {
@@ -1132,8 +1132,8 @@
             <div class="wheel-ticker-txt">🔊 Me**ZY win ₹6.00</div>
             <button class="wheel-pill-btn" data-action="open-wheel-rules">Rules</button>
           </div>
-          <div class="wheel-headline">Reward up to <span>₹324900</span></div>
-          <div class="wheel-sub">Complete the deposit task to participate in the wheel spin activity and win up to <span>₹324900</span></div>
+          <div class="wheel-headline">Reward up to <span>₹324,900</span></div>
+          <div class="wheel-sub">Complete the deposit task to participate in the wheel spin activity and win up to <span>₹324,900</span></div>
           <button class="btn-primary-full" style="height:0.98rem;" data-nav="/wallet/recharge">Deposit now</button>
         </div>
 
@@ -1149,14 +1149,14 @@
 
         <div class="wheel-stage ${tier.id}">
           <div style="font-size:0.36rem;font-weight:700;color:#fff;">
-            Deposit ₹${Math.round(Number(tier.minDep || 0))} to get 1 spins • Available: <span style="color:#ffea61;">${state.wheelSpins} Spins</span>
+            Deposit ₹${tier.minDep.toLocaleString('en-IN')} to get 1 spins • Available: <span style="color:#ffea61;">${state.wheelSpins} Spins</span>
           </div>
           <div class="wheel-progress-track">
             <div class="wheel-progress-line"></div>
             ${[500, 3000, 5000, 10000].map(amt => `
               <div class="wheel-step">
                 <img src="${tier.icon}" alt="">
-                <b>₹${amt}</b>
+                <b>₹${amt.toLocaleString('en-IN')}</b>
                 <span>+1 Spin</span>
               </div>
             `).join('')}
@@ -1307,11 +1307,11 @@
         <div class="earn-s2-divider"></div>
         <div class="earn-s2-bottom">
           <div class="earn-s2-cell">
-            <div class="earn-s2-cnt">${String(weeklyStats.weeklyDirectDeposits)}</div>
+            <div class="earn-s2-cnt">${weeklyStats.weeklyDirectDeposits.toLocaleString('en-IN')}</div>
             <div class="earn-s2-lbl">Direct Invitees</div>
           </div>
           <div class="earn-s2-cell">
-            <div class="earn-s2-cnt">${String(weeklyStats.weeklyTeamDeposits)}</div>
+            <div class="earn-s2-cnt">${weeklyStats.weeklyTeamDeposits.toLocaleString('en-IN')}</div>
             <div class="earn-s2-lbl">Team Invitees</div>
           </div>
         </div>
@@ -1535,7 +1535,7 @@
     const depCfg = getDepositConfig();
     const minAmt = depCfg.minAmount;
     const maxAmt = depCfg.maxAmount;
-    const fmtInt = (n) => String(Math.round(Number(n || 0)));
+    const fmtInt = (n) => Number(n || 0).toLocaleString('en-IN');
     const presetObj = depCfg.presets.find(p => Number(p.amount) === Number(state.depAmount));
     const bonus = presetObj ? Number(presetObj.bonus || 0) : Math.floor(Number(state.depAmount || 0) * (depCfg.fallbackBonusPct / 100));
     const balFloor = routeDataReady ? Math.floor(state.user.balance) : 0;
@@ -1569,7 +1569,7 @@
         <div class="dep-presets-grid">
           ${depCfg.presets.map(p => {
             const pAmt = Number(p.amount || 0);
-            const pLabel = String(p.label || ('₹' + fmtInt(pAmt))).replace(/,/g, '');
+            const pLabel = p.label || ('₹' + fmtInt(pAmt));
             const pBadge = p.badge !== undefined ? p.badge : (Number(p.bonus) > 0 ? '+' + p.bonus : '');
             return `
             <button class="dep-chip ${Number(state.depAmount) === pAmt ? 'active' : ''}" data-action="set-dep-amt" data-amt="${pAmt}">
@@ -1614,8 +1614,8 @@
     const activeAcct = accounts.find(a => a.id === state.selectedWdAccountId) || accounts[0] || null;
     const methodObj = activeAcct && (D.withdrawMethods || []).find(m => m.name.toLowerCase() === String(activeAcct.type || '').toLowerCase());
     const acctImg = (methodObj && methodObj.img) || 'assets/misc/020359299-156530-file_20261001140359291.webp';
-    const minAmt = hasAcct ? String(Math.round(Number(wdCfg.minAmount || 0))) : 0;
-    const maxAmt = hasAcct ? String(Math.round(Number(wdCfg.maxAmount || 0))) : 0;
+    const minAmt = hasAcct ? Number(wdCfg.minAmount).toLocaleString('en-IN') : 0;
+    const maxAmt = hasAcct ? Number(wdCfg.maxAmount).toLocaleString('en-IN') : 0;
     const remLimit = hasAcct ? fmtMoney(wdCfg.remainingLimit) : '₹0.00';
     const dailyLimit = hasAcct ? esc(wdCfg.dailyLimit) : '';
     const wagerReq = ready ? (state.user.wagerRequired != null ? state.user.wagerRequired : 450) : 0;
@@ -1723,7 +1723,7 @@
           return age <= activePeriod.maxDays;
         })
       : [];
-    const fmtCash = (n) => '₹' + Number(n || 0).toFixed(2);
+    const fmtCash = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const whCopySvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="12" height="14" rx="2" fill="rgba(37,202,131,0.55)"/><rect x="9" y="7" width="12" height="14" rx="2" fill="#25ca83"/></svg>';
 
     return `
@@ -1792,7 +1792,7 @@
             <img src="assets/theme/common/vip_rule1-aced8851.webp" style="height:0.68rem;" data-action="open-vip-rules">
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.2rem;margin-top:0.28rem;">
-            <div class="earn-kpi-cell"><div class="n">${ready ? String(cur.dailyLimit).replace(/,/g, '') : '₹0'}</div><div class="t">Daily Withdrawal Limit</div></div>
+            <div class="earn-kpi-cell"><div class="n">${ready ? cur.dailyLimit : '₹0'}</div><div class="t">Daily Withdrawal Limit</div></div>
             <div class="earn-kpi-cell"><div class="n">${ready ? cur.freeTx : 0}</div><div class="t">Fee-free Transactions</div></div>
           </div>
         </div>
@@ -1809,10 +1809,10 @@
         <div class="mine-menu-card" style="padding:0.3rem;">
           <h3 style="margin:0 0 0.2rem;font-size:0.38rem;color:#ffcc7e;">${lv.name} Benefits</h3>
           <div class="earn-kpi-grid">
-            <div class="earn-kpi-cell"><div class="n">₹${ready ? lv.levelReward : 0}</div><div class="t">Level Up Bonus</div></div>
-            <div class="earn-kpi-cell"><div class="n">₹${ready ? lv.monthlyReward : 0}</div><div class="t">Monthly Reward</div></div>
+            <div class="earn-kpi-cell"><div class="n">₹${(ready ? lv.levelReward : 0).toLocaleString('en-IN')}</div><div class="t">Level Up Bonus</div></div>
+            <div class="earn-kpi-cell"><div class="n">₹${(ready ? lv.monthlyReward : 0).toLocaleString('en-IN')}</div><div class="t">Monthly Reward</div></div>
             <div class="earn-kpi-cell"><div class="n">${ready ? lv.rebateRate : '0%'}</div><div class="t">Betting Rebate</div></div>
-            <div class="earn-kpi-cell"><div class="n">₹${ready ? lv.depReq : 0}</div><div class="t">Unlock Deposit Req</div></div>
+            <div class="earn-kpi-cell"><div class="n">₹${(ready ? lv.depReq : 0).toLocaleString('en-IN')}</div><div class="t">Unlock Deposit Req</div></div>
           </div>
         </div>
       </div>
@@ -2227,8 +2227,8 @@
       const cls = state.invSortBy === k ? (state.invSortDir === 'asc' ? 'is-asc' : 'is-desc') : '';
       return `<svg class="inv-sort-ico ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path class="arr-up" d="M10.5 3v18H7.8V10.5H4L10.5 3z"/><path class="arr-down" d="M13.5 21V3h2.7v10.5H20L13.5 21z"/></svg>`;
     };
-    const fmtComma = (v) => '₹' + Number(v || 0).toFixed(2);
-    const fmtCnt = (v) => String(Math.round(Number(v || 0)));
+    const fmtComma = (v) => '₹' + Number(v || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtCnt = (v) => Number(v || 0).toLocaleString('en-IN');
 
     const cardsHtml = (ready && rows.length) ? rows.map(r => `
       <div class="inv-uid-card">
@@ -2447,7 +2447,7 @@
       }
       if (action === 'set-wheel-tier') {
         const t = D.wheelTiers.find(x => x.id === actEl.dataset.tier);
-        if (t && t.locked) { showToast('Deposit ₹10000+ to unlock Special Wheel'); return; }
+        if (t && t.locked) { showToast('Deposit ₹10,000+ to unlock Special Wheel'); return; }
         state.wheelTier = actEl.dataset.tier;
         render();
         return;
@@ -2649,7 +2649,7 @@
       if (action === 'submit-deposit') {
         const depCfg = getDepositConfig();
         const amt = Number(state.depAmount);
-        const fmtInt = (n) => String(Math.round(Number(n || 0)));
+        const fmtInt = (n) => Number(n || 0).toLocaleString('en-IN');
         if (!amt || amt < depCfg.minAmount || amt > depCfg.maxAmount) {
           showToast(`Enter amount between ₹${fmtInt(depCfg.minAmount)} and ₹${fmtInt(depCfg.maxAmount)}`);
           return;
