@@ -67,6 +67,14 @@ export class ClubStateDO extends DurableObject {
           ts INTEGER NOT NULL
         );
         CREATE INDEX IF NOT EXISTS idx_captcha_rl_bucket_ts ON captcha_rate_limits(bucket_key, ts);
+        CREATE TABLE IF NOT EXISTS captcha_client_history (
+          client_key TEXT PRIMARY KEY,
+          scene_index INTEGER NOT NULL,
+          shape_index INTEGER NOT NULL,
+          target_x INTEGER NOT NULL,
+          target_y INTEGER NOT NULL,
+          updated_at INTEGER NOT NULL
+        );
       `);
     });
 
@@ -132,6 +140,23 @@ export class ClubStateDO extends DurableObject {
         }
         sql.exec('UPDATE captcha_tokens SET used = 1 WHERE token = ? AND used = 0', token);
         return true;
+      },
+      getClientHistory(clientKey) {
+        return sql.exec(
+          'SELECT scene_index AS sceneIndex, shape_index AS shapeIndex, target_x AS targetX, target_y AS targetY FROM captcha_client_history WHERE client_key = ?',
+          clientKey
+        ).toArray()[0] || null;
+      },
+      saveClientHistory(clientKey, { sceneIndex, shapeIndex, targetX, targetY }) {
+        sql.exec(
+          'INSERT OR REPLACE INTO captcha_client_history (client_key, scene_index, shape_index, target_x, target_y, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
+          clientKey,
+          sceneIndex,
+          shapeIndex,
+          targetX,
+          targetY,
+          Date.now()
+        );
       }
     });
   }

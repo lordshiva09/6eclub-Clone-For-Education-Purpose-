@@ -2940,12 +2940,6 @@
         <div class="captcha-stage" id="captcha-stage">
           <img class="captcha-bg" id="captcha-bg" alt="Puzzle background" draggable="false">
           <img class="captcha-piece" id="captcha-piece" alt="" draggable="false">
-          <button type="button" class="captcha-refresh" id="captcha-refresh" title="Refresh puzzle" aria-label="Refresh puzzle">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 4 23 10 17 10"></polyline>
-              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-            </svg>
-          </button>
           <div class="captcha-loading-mask" id="captcha-loading">Loading puzzle...</div>
           <div class="captcha-status-bar" id="captcha-status"></div>
         </div>
@@ -2968,7 +2962,6 @@
     const cardEl = document.getElementById('captcha-card');
     const bgEl = document.getElementById('captcha-bg');
     const pieceEl = document.getElementById('captcha-piece');
-    const refreshEl = document.getElementById('captcha-refresh');
     const loadingEl = document.getElementById('captcha-loading');
     const statusEl = document.getElementById('captcha-status');
     const sliderEl = document.getElementById('captcha-slider');
@@ -2988,7 +2981,7 @@
     let startClientX = 0;
     let dragStartTime = 0;
     let currentOffsetPx = 0;
-    let currentPieceX = 8;
+    let currentPieceX = 2;
     let resetTimer = null;
 
     function getMaxHandleSlide() {
@@ -3220,8 +3213,8 @@
         if (typeof onCancel === 'function') onCancel();
       }
     };
-    const onRefreshClick = () => {
-      if (!isBusy) loadNewChallenge();
+    const onStatusRetryClick = () => {
+      if (!challenge && !isBusy) loadNewChallenge();
     };
 
     const usePointer = typeof window !== 'undefined' && 'PointerEvent' in window;
@@ -3240,7 +3233,7 @@
     }
     overlay.addEventListener('click', onOverlayClick);
     document.addEventListener('keydown', onKeyDown);
-    refreshEl.addEventListener('click', onRefreshClick);
+    statusEl.addEventListener('click', onStatusRetryClick);
 
     activeCaptchaCleanup = () => {
       destroyed = true;
@@ -3257,7 +3250,7 @@
       }
       overlay.removeEventListener('click', onOverlayClick);
       document.removeEventListener('keydown', onKeyDown);
-      refreshEl.removeEventListener('click', onRefreshClick);
+      statusEl.removeEventListener('click', onStatusRetryClick);
     };
 
     loadNewChallenge();

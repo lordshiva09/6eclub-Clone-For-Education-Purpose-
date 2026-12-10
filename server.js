@@ -80,6 +80,14 @@ function createStore(defaultShared) {
         ts INTEGER NOT NULL
       );
       CREATE INDEX IF NOT EXISTS idx_captcha_rl_bucket_ts ON captcha_rate_limits(bucket_key, ts);
+      CREATE TABLE IF NOT EXISTS captcha_client_history (
+        client_key TEXT PRIMARY KEY,
+        scene_index INTEGER NOT NULL,
+        shape_index INTEGER NOT NULL,
+        target_x INTEGER NOT NULL,
+        target_y INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL
+      );
     `);
 
     const rlCountStmt = db.prepare('SELECT COUNT(*) AS cnt FROM captcha_rate_limits WHERE bucket_key = ? AND ts >= ?');
@@ -92,6 +100,8 @@ function createStore(defaultShared) {
     const tokInsertStmt = db.prepare('INSERT INTO captcha_tokens (token, client_key, mode, created_at, expires_at, used) VALUES (?, ?, ?, ?, ?, 0)');
     const tokConsumeStmt = db.prepare('UPDATE captcha_tokens SET used = 1 WHERE token = ? AND mode = ? AND used = 0 AND expires_at >= ?');
     const tokPruneStmt = db.prepare('DELETE FROM captcha_tokens WHERE expires_at < ?');
+    const histGetStmt = db.prepare('SELECT scene_index AS sceneIndex, shape_index AS shapeIndex, target_x AS targetX, target_y AS targetY FROM captcha_client_history WHERE client_key = ?');
+    const histSaveStmt = db.prepare('INSERT OR REPLACE INTO captcha_client_history (client_key, scene_index, shape_index, target_x, target_y, updated_at) VALUES (?, ?, ?, ?, ?, ?)');
 
     const captchaAdapter = {
       countRateEvents(bucketKey, sinceTs) {
@@ -123,6 +133,12 @@ function createStore(defaultShared) {
       consumeToken(token, mode, nowTs) {
         const info = tokConsumeStmt.run(token, mode, nowTs);
         return Number(info && info.changes || 0) > 0;
+      },
+      getClientHistory(clientKey) {
+        return histGetStmt.get(clientKey) || null;
+      },
+      saveClientHistory(clientKey, { sceneIndex, shapeIndex, targetX, targetY }) {
+        histSaveStmt.run(clientKey, sceneIndex, shapeIndex, targetX, targetY, Date.now());
       }
     };
 
