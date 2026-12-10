@@ -7,7 +7,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const LEDGER_SCHEMA_VERSION = 6;
+  const LEDGER_SCHEMA_VERSION = 7;
   const PLATFORM_LAUNCH_KEY = '2026-11-09';
   const IST_OFFSET_MS = 330 * 60 * 1000;
 
@@ -178,10 +178,8 @@
     };
     depByLv[1] = allDep - (depByLv[2] + depByLv[3] + depByLv[4] + depByLv[5] + depByLv[6]);
 
-    // Scale per-deposit amount so All depositAmount meets each Salary tier's Minimum Team Deposit requirement
-    const effAvg = allDep >= 150
-      ? randInt(875, 955)
-      : (allDep >= 100 ? randInt(795, 875) : randInt(690, 775));
+    // Scale per-deposit amount cleanly around ~₹480-₹520/member (e.g. 86 members ≈ ₹42000-₹44000)
+    const effAvg = randInt(480, 520);
 
     const depAmtByLv = {};
     const firstAmtByLv = {};
@@ -192,19 +190,20 @@
     for (let lv = 6; lv >= 1; lv--) {
       const cnt = depByLv[lv];
       const fr = firstByLv[lv];
-      const lvAvg = lv === 1 ? effAvg + randInt(20, 60) : Math.max(540, effAvg - lv * randInt(18, 32));
-      let dAmt = cnt * lvAvg + (lv === 1 ? randInt(1500, 3800) : randInt(200, 950));
+      const lvAvg = lv === 1 ? effAvg + randInt(-18, 18) : Math.max(430, effAvg - lv * randInt(4, 10));
+      let dAmt = Math.round(cnt * lvAvg) + (lv === 1 ? randInt(-350, 450) : randInt(-120, 220));
+      if (dAmt < cnt * 300) dAmt = cnt * 350;
       if (lv < 6 && dAmt <= depAmtByLv[lv + 1]) {
-        dAmt = depAmtByLv[lv + 1] + randInt(600, 1800);
+        dAmt = depAmtByLv[lv + 1] + randInt(300, 800);
       }
       depAmtByLv[lv] = dAmt;
 
       let fAmt = Math.round(dAmt * (fr / Math.max(1, cnt)) * (0.94 + rng() * 0.08));
-      fAmt = Math.min(dAmt - Math.max(200, (cnt - fr) * 280), Math.max(fr * 320, fAmt));
+      fAmt = Math.min(dAmt - Math.max(150, (cnt - fr) * 200), Math.max(fr * 250, fAmt));
       if (lv < 6 && fAmt <= firstAmtByLv[lv + 1]) {
-        fAmt = firstAmtByLv[lv + 1] + randInt(400, 1200);
+        fAmt = firstAmtByLv[lv + 1] + randInt(250, 700);
       }
-      firstAmtByLv[lv] = Math.min(dAmt - 150, fAmt);
+      firstAmtByLv[lv] = Math.min(dAmt - 100, fAmt);
 
       const extraBet = lv === 1 ? randInt(14, 26) : Math.max(1, Math.round(cnt * 0.28) + randInt(1, 3));
       let bCnt = cnt + extraBet;
@@ -213,14 +212,39 @@
       }
       bettorsByLv[lv] = bCnt;
       baseBettorsByLv[lv] = cnt + Math.max(1, Math.round(extraBet * 0.45));
-
-      const turnMult = lv === 1 ? (6.4 + rng() * 2.1) : (5.4 + rng() * 2.4);
-      let tBet = +(dAmt * turnMult).toFixed(2);
-      if (lv < 6 && tBet <= totalBetByLv[lv + 1]) {
-        tBet = +(totalBetByLv[lv + 1] + randInt(4500, 12000)).toFixed(2);
-      }
-      totalBetByLv[lv] = tBet;
     }
+
+    // Ensure total deposit meets Tier 50 (30000), Tier 75 (55000), or Tier 100 (80000) organically without inflating per-user avg
+    const rawTotalDepAmt = [1, 2, 3, 4, 5, 6].reduce((s, lv) => s + depAmtByLv[lv], 0);
+    if (allDep >= 100 && allDep < 150 && rawTotalDepAmt < 55500) {
+      depAmtByLv[1] += (56200 - rawTotalDepAmt);
+    }
+
+    // Target yesterday's commission strictly in ₹1500-₹2700 scaled with activity, at exact 0.6% of All Total Bet
+    const targetComm = allDep < 100
+      ? +(randInt(1540, 1840) + randInt(0, 99) / 100).toFixed(2)
+      : (allDep >= 150
+        ? +(randInt(2220, 2640) + randInt(0, 99) / 100).toFixed(2)
+        : +(randInt(1820, 2280) + randInt(0, 99) / 100).toFixed(2));
+    const targetTotalBet = +(targetComm / 0.006).toFixed(2);
+
+    const rawBets = {};
+    let rawBetSum = 0;
+    for (let lv = 6; lv >= 1; lv--) {
+      const weight = depAmtByLv[lv] * (lv === 1 ? 1.08 + rng() * 0.12 : 0.92 + rng() * 0.16);
+      rawBets[lv] = weight;
+      rawBetSum += weight;
+    }
+    let betAccum = 0;
+    for (let lv = 6; lv >= 2; lv--) {
+      let lvBet = +(targetTotalBet * (rawBets[lv] / rawBetSum)).toFixed(2);
+      if (lv < 6 && lvBet <= totalBetByLv[lv + 1]) {
+        lvBet = +(totalBetByLv[lv + 1] + randInt(1200, 3500)).toFixed(2);
+      }
+      totalBetByLv[lv] = lvBet;
+      betAccum = +(betAccum + lvBet).toFixed(2);
+    }
+    totalBetByLv[1] = +(targetTotalBet - betAccum).toFixed(2);
 
     const levels = {};
     const allSum = {
@@ -340,8 +364,8 @@
       : ['14', '15', '16', '17', '18', '19'];
     const targetCards = lvl === 0 ? 12 : (lvl === 1 ? 10 : (lvl === 2 ? 8 : 6));
     const cardCount = Math.min(summary.depositNumber, targetCards);
-    const smallPresets = [200, 300, 400, 500, 500, 600, 750, 800, 900];
-    const medPresets = [1000, 1200, 1500, 1800, 2000, 2400];
+    const smallPresets = [200, 300, 400, 500, 500, 550, 600, 650];
+    const medPresets = [700, 800, 900, 1000, 1100];
     const usedUids = new Set();
 
     const records = Array.from({ length: cardCount }, (_, idx) => {
@@ -354,14 +378,14 @@
 
       const roll = rng();
       let deposit;
-      if (roll < 0.56) {
-        deposit = rng() < 0.65 ? smallPresets[randInt(0, smallPresets.length - 1)] : randInt(250, 890);
-      } else if (roll < 0.86) {
-        deposit = rng() < 0.6 ? medPresets[randInt(0, medPresets.length - 1)] : randInt(1050, 2350);
+      if (roll < 0.74) {
+        deposit = rng() < 0.7 ? smallPresets[randInt(0, smallPresets.length - 1)] : randInt(220, 640);
+      } else if (roll < 0.94) {
+        deposit = rng() < 0.65 ? medPresets[randInt(0, medPresets.length - 1)] : randInt(680, 1180);
       } else {
-        deposit = randInt(2500, 4800);
+        deposit = randInt(1200, 1800);
       }
-      const bet = +(deposit * (4.6 + rng() * 4.8)).toFixed(2);
+      const bet = +(deposit * (4.3 + rng() * 2.1)).toFixed(2);
       const commission = +(bet * 0.006).toFixed(2);
       const recLevel = lvl >= 1 ? lvl : (idx < 7 ? 1 : (idx < 10 ? 2 : 3));
       return { uid, level: recLevel, deposit, bet, commission, firstDeposit: idx % 4 !== 0, time: key };
