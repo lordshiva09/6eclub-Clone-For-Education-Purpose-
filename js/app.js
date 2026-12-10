@@ -507,14 +507,54 @@
     return raw.startsWith('/') ? raw : '/' + raw;
   }
 
+  let pageSwitchLoaderTimer = null;
+
+  function createRadialSpinnerEl(id, className) {
+    const wrap = document.createElement('div');
+    if (id) wrap.id = id;
+    wrap.className = className;
+    wrap.innerHTML = `
+      <div class="van-loading van-loading--spinner">
+        <span class="van-loading__spinner van-loading__spinner--spinner">
+          ${Array.from({ length: 12 }, (_, idx) => `<i class="van-loading__line van-loading__line--${idx + 1}"></i>`).join('')}
+        </span>
+      </div>
+    `;
+    return wrap;
+  }
+
+  function hidePageSwitchLoader() {
+    clearTimeout(pageSwitchLoaderTimer);
+    pageSwitchLoaderTimer = null;
+    const el = document.getElementById('page-switch-loader');
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  }
+
+  function showPageSwitchLoader(durationMs) {
+    hidePageSwitchLoader();
+    const loader = createRadialSpinnerEl('page-switch-loader', 'page-switch-loader-wrap');
+    document.body.appendChild(loader);
+    pageSwitchLoaderTimer = setTimeout(() => {
+      hidePageSwitchLoader();
+    }, durationMs);
+  }
+
   /** Simulates the brief API settle delay after initial paint on reload or route/filter change. */
-  function beginRouteView(route, delayOverrideMs) {
+  function beginRouteView(route, delayOverrideMs, withSwitchSpinner) {
     if (L && L.reconcileLedgerState(state, new Date()).changed) {
       saveState({ reason: 'daily_ledger_settle' });
     }
     clearTimeout(routeLoadTimer);
     if (routeLoadRaf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(routeLoadRaf);
     routeLoadRaf = null;
+    const delayMs = typeof delayOverrideMs === 'number'
+      ? delayOverrideMs
+      : (240 + Math.floor(Math.random() * 140));
+
+    if (withSwitchSpinner) {
+      showPageSwitchLoader(delayMs);
+    }
+
     if (!DATA_ROUTES.has(route)) {
       routeDataReady = true;
       render();
@@ -524,9 +564,6 @@
     render();
     const targetRoute = route;
     const startTimer = () => {
-      const delayMs = typeof delayOverrideMs === 'number'
-        ? delayOverrideMs
-        : (targetRoute === '/invitees' ? 300 : 340 + Math.floor(Math.random() * 110));
       routeLoadTimer = setTimeout(() => {
         if (currentRoute !== targetRoute) return;
         routeDataReady = true;
@@ -571,7 +608,7 @@
       resetInviteesOverviewFilters();
     }
     window.scrollTo(0, 0);
-    beginRouteView(currentRoute);
+    beginRouteView(currentRoute, undefined, prevRoute !== currentRoute);
   });
 
   function showToast(msg) {
@@ -3314,27 +3351,7 @@
 
             let spinnerWrap = document.getElementById('login-loading-spinner');
             if (!spinnerWrap) {
-              spinnerWrap = document.createElement('div');
-              spinnerWrap.id = 'login-loading-spinner';
-              spinnerWrap.className = 'login-loading-spinner-wrap';
-              spinnerWrap.innerHTML = `
-                <div class="van-loading van-loading--spinner">
-                  <span class="van-loading__spinner van-loading__spinner--spinner">
-                    <i class="van-loading__line van-loading__line--1"></i>
-                    <i class="van-loading__line van-loading__line--2"></i>
-                    <i class="van-loading__line van-loading__line--3"></i>
-                    <i class="van-loading__line van-loading__line--4"></i>
-                    <i class="van-loading__line van-loading__line--5"></i>
-                    <i class="van-loading__line van-loading__line--6"></i>
-                    <i class="van-loading__line van-loading__line--7"></i>
-                    <i class="van-loading__line van-loading__line--8"></i>
-                    <i class="van-loading__line van-loading__line--9"></i>
-                    <i class="van-loading__line van-loading__line--10"></i>
-                    <i class="van-loading__line van-loading__line--11"></i>
-                    <i class="van-loading__line van-loading__line--12"></i>
-                  </span>
-                </div>
-              `;
+              spinnerWrap = createRadialSpinnerEl('login-loading-spinner', 'login-loading-spinner-wrap');
               if (submitBtn && submitBtn.parentNode) {
                 submitBtn.parentNode.insertBefore(spinnerWrap, submitBtn);
               }
