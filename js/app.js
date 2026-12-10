@@ -564,6 +564,7 @@
   }
 
   window.addEventListener('hashchange', () => {
+    closeSliderCaptcha();
     const prevRoute = currentRoute;
     currentRoute = getRouteFromHash();
     if (currentRoute === '/invitees' && prevRoute !== '/invitees') {
@@ -2913,10 +2914,359 @@
     }
   });
 
+  let activeCaptchaCleanup = null;
+
+  function closeSliderCaptcha() {
+    if (typeof activeCaptchaCleanup === 'function') {
+      const fn = activeCaptchaCleanup;
+      activeCaptchaCleanup = null;
+      fn();
+    }
+    const existing = document.getElementById('captcha-overlay');
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+  }
+
+  function openSliderCaptcha({ mode, onSuccess, onCancel }) {
+    closeSliderCaptcha();
+
+    const overlay = document.createElement('div');
+    overlay.id = 'captcha-overlay';
+    overlay.className = 'captcha-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Slider puzzle verification');
+    overlay.innerHTML = `
+      <div class="captcha-card" id="captcha-card">
+        <div class="captcha-stage" id="captcha-stage">
+          <img class="captcha-bg" id="captcha-bg" alt="Puzzle background" draggable="false">
+          <img class="captcha-piece" id="captcha-piece" alt="" draggable="false">
+          <button type="button" class="captcha-refresh" id="captcha-refresh" title="Refresh puzzle" aria-label="Refresh puzzle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+          <div class="captcha-loading-mask" id="captcha-loading">Loading puzzle...</div>
+          <div class="captcha-status-bar" id="captcha-status"></div>
+        </div>
+        <div class="captcha-slider" id="captcha-slider">
+          <div class="captcha-slider__fill" id="captcha-slider-fill"></div>
+          <span class="captcha-slider__text" id="captcha-slider-text">Hold and slide</span>
+          <div class="captcha-slider__handle" id="captcha-handle" role="slider" aria-label="Hold and slide" tabindex="0">
+            <svg id="captcha-handle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 17 11 12 6 7"></polyline>
+              <polyline points="13 17 18 12 13 7"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const modalRoot = document.getElementById('modal-root') || document.body;
+    modalRoot.appendChild(overlay);
+
+    const cardEl = document.getElementById('captcha-card');
+    const bgEl = document.getElementById('captcha-bg');
+    const pieceEl = document.getElementById('captcha-piece');
+    const refreshEl = document.getElementById('captcha-refresh');
+    const loadingEl = document.getElementById('captcha-loading');
+    const statusEl = document.getElementById('captcha-status');
+    const sliderEl = document.getElementById('captcha-slider');
+    const fillEl = document.getElementById('captcha-slider-fill');
+    const textEl = document.getElementById('captcha-slider-text');
+    const handleEl = document.getElementById('captcha-handle');
+    const handleIconEl = document.getElementById('captcha-handle-icon');
+
+    const CHEVRONS_SVG = '<polyline points="6 17 11 12 6 7"></polyline><polyline points="13 17 18 12 13 7"></polyline>';
+    const CHECK_SVG = '<polyline points="20 6 9 17 4 12"></polyline>';
+    const CROSS_SVG = '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>';
+
+    let destroyed = false;
+    let challenge = null;
+    let isDragging = false;
+    let isBusy = false;
+    let startClientX = 0;
+    let dragStartTime = 0;
+    let currentOffsetPx = 0;
+    let currentPieceX = 8;
+    let resetTimer = null;
+
+    function getMaxHandleSlide() {
+      const trackW = sliderEl.clientWidth || 344;
+      const handleW = handleEl.offsetWidth || 44;
+      return Math.max(1, trackW - handleW);
+    }
+
+    function applySliderOffset(offsetPx, withTransition) {
+      const maxSlide = getMaxHandleSlide();
+      const clamped = Math.max(0, Math.min(maxSlide, offsetPx));
+      currentOffsetPx = clamped;
+      const ratio = clamped / maxSlide;
+
+      const tStyle = withTransition ? 'left 0.22s ease, width 0.22s ease' : 'none';
+      handleEl.style.transition = withTransition ? 'left 0.22s ease' : 'none';
+      fillEl.style.transition = tStyle;
+      pieceEl.style.transition = withTransition ? 'left 0.22s ease' : 'none';
+
+      handleEl.style.left = clamped + 'px';
+      fillEl.style.width = clamped > 1 ? (clamped + (handleEl.offsetWidth || 44) * 0.5) + 'px' : '0px';
+      textEl.style.opacity = clamped > 24 ? '0' : '1';
+
+      if (challenge) {
+        currentPieceX = challenge.startX + ratio * (challenge.maxX - challenge.startX);
+        pieceEl.style.left = ((currentPieceX / challenge.width) * 100) + '%';
+      }
+    }
+
+    function setSliderVisualState(kind, message) {
+      sliderEl.classList.remove('is-success', 'is-error', 'is-dragging');
+      statusEl.classList.remove('is-success', 'is-error');
+      cardEl.classList.remove('is-shake');
+      statusEl.textContent = message || '';
+
+      if (kind === 'success') {
+        sliderEl.classList.add('is-success');
+        statusEl.classList.add('is-success');
+        handleIconEl.innerHTML = CHECK_SVG;
+      } else if (kind === 'error') {
+        sliderEl.classList.add('is-error');
+        statusEl.classList.add('is-error');
+        handleIconEl.innerHTML = CROSS_SVG;
+        void cardEl.offsetWidth;
+        cardEl.classList.add('is-shake');
+      } else {
+        handleIconEl.innerHTML = CHEVRONS_SVG;
+      }
+    }
+
+    function applyChallengeData(ch) {
+      if (destroyed || !ch) return;
+      challenge = ch;
+      bgEl.src = ch.bgImage;
+      pieceEl.src = ch.pieceImage;
+      pieceEl.style.top = ((ch.y / ch.height) * 100) + '%';
+      pieceEl.style.width = ((ch.pieceWidth / ch.width) * 100) + '%';
+      pieceEl.style.height = ((ch.pieceHeight / ch.height) * 100) + '%';
+      currentPieceX = ch.startX;
+      setSliderVisualState('idle', '');
+      applySliderOffset(0, false);
+      loadingEl.style.display = 'none';
+      isBusy = false;
+    }
+
+    async function loadNewChallenge() {
+      if (destroyed) return;
+      isBusy = true;
+      loadingEl.style.display = 'flex';
+      setSliderVisualState('idle', '');
+      applySliderOffset(0, false);
+      try {
+        const res = await fetch('/api/captcha/new', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          cache: 'no-store',
+          body: JSON.stringify({ mode })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (destroyed) return;
+        if (!res.ok || !data.ok || !data.challengeId) {
+          loadingEl.style.display = 'none';
+          isBusy = false;
+          setSliderVisualState('error', data.error || 'Could not load CAPTCHA. Click refresh.');
+          return;
+        }
+        applyChallengeData(data);
+      } catch (_) {
+        if (destroyed) return;
+        loadingEl.style.display = 'none';
+        isBusy = false;
+        setSliderVisualState('error', 'Connection error. Tap refresh to retry.');
+      }
+    }
+
+    async function submitVerify() {
+      if (destroyed || !challenge || isBusy) return;
+      isBusy = true;
+      const durationMs = Math.max(0, Date.now() - dragStartTime);
+      const submittedX = Math.round(currentPieceX);
+      try {
+        const res = await fetch('/api/captcha/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          cache: 'no-store',
+          body: JSON.stringify({
+            challengeId: challenge.challengeId,
+            x: submittedX,
+            durationMs,
+            mode
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (destroyed) return;
+
+        if (res.ok && data.ok && data.verified && data.captchaToken) {
+          const verifiedToken = data.captchaToken;
+          setSliderVisualState('success', 'Verification successful');
+          resetTimer = setTimeout(async () => {
+            if (destroyed) return;
+            try {
+              const authRes = await fetch('/api/auth/complete', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                cache: 'no-store',
+                body: JSON.stringify({ captchaToken: verifiedToken, mode })
+              });
+              const authData = await authRes.json().catch(() => ({}));
+              if (destroyed) return;
+              if (!authRes.ok || !authData.ok) {
+                setSliderVisualState('error', authData.error || 'Verification token expired. Try again.');
+                resetTimer = setTimeout(() => { if (!destroyed) loadNewChallenge(); }, 650);
+                return;
+              }
+              closeSliderCaptcha();
+              if (typeof onSuccess === 'function') onSuccess();
+            } catch (_) {
+              if (!destroyed) {
+                setSliderVisualState('error', 'Verification failed. Try again.');
+                resetTimer = setTimeout(() => { if (!destroyed) loadNewChallenge(); }, 650);
+              }
+            }
+          }, 360);
+          return;
+        }
+
+        // Failed verification: show feedback and auto-load a fresh challenge
+        setSliderVisualState('error', data.error || 'Puzzle did not align. Try again.');
+        resetTimer = setTimeout(() => {
+          if (destroyed) return;
+          if (data.nextChallenge && data.nextChallenge.challengeId) {
+            applyChallengeData(data.nextChallenge);
+          } else {
+            loadNewChallenge();
+          }
+        }, 600);
+      } catch (_) {
+        if (destroyed) return;
+        setSliderVisualState('error', 'Verification request failed. Try again.');
+        resetTimer = setTimeout(() => { if (!destroyed) loadNewChallenge(); }, 600);
+      }
+    }
+
+    function beginDrag(clientX) {
+      if (destroyed || isBusy || !challenge) return;
+      isDragging = true;
+      startClientX = clientX - currentOffsetPx;
+      dragStartTime = Date.now();
+      sliderEl.classList.add('is-dragging');
+    }
+
+    function moveDrag(clientX) {
+      if (!isDragging || destroyed || isBusy) return;
+      const dx = clientX - startClientX;
+      applySliderOffset(dx, false);
+    }
+
+    function endDrag() {
+      if (!isDragging || destroyed) return;
+      isDragging = false;
+      sliderEl.classList.remove('is-dragging');
+      if (currentOffsetPx < 6) {
+        applySliderOffset(0, true);
+        return;
+      }
+      submitVerify();
+    }
+
+    const onPointerDown = (ev) => {
+      if (ev.button !== undefined && ev.button !== 0) return;
+      ev.preventDefault();
+      if (handleEl.setPointerCapture && ev.pointerId !== undefined) {
+        try { handleEl.setPointerCapture(ev.pointerId); } catch (_) {}
+      }
+      beginDrag(ev.clientX);
+    };
+    const onPointerMove = (ev) => {
+      if (!isDragging) return;
+      ev.preventDefault();
+      moveDrag(ev.clientX);
+    };
+    const onPointerUp = (ev) => {
+      if (!isDragging) return;
+      if (handleEl.releasePointerCapture && ev.pointerId !== undefined) {
+        try { handleEl.releasePointerCapture(ev.pointerId); } catch (_) {}
+      }
+      endDrag();
+    };
+    const onTouchStart = (ev) => {
+      if (ev.touches && ev.touches[0]) {
+        beginDrag(ev.touches[0].clientX);
+      }
+    };
+    const onTouchMove = (ev) => {
+      if (!isDragging || !ev.touches || !ev.touches[0]) return;
+      ev.preventDefault();
+      moveDrag(ev.touches[0].clientX);
+    };
+    const onTouchEnd = () => endDrag();
+    const onOverlayClick = (ev) => {
+      if (ev.target === overlay) {
+        closeSliderCaptcha();
+        if (typeof onCancel === 'function') onCancel();
+      }
+    };
+    const onKeyDown = (ev) => {
+      if (ev.key === 'Escape') {
+        closeSliderCaptcha();
+        if (typeof onCancel === 'function') onCancel();
+      }
+    };
+    const onRefreshClick = () => {
+      if (!isBusy) loadNewChallenge();
+    };
+
+    const usePointer = typeof window !== 'undefined' && 'PointerEvent' in window;
+    if (usePointer) {
+      handleEl.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerUp);
+    } else {
+      handleEl.addEventListener('touchstart', onTouchStart, { passive: false });
+      window.addEventListener('touchmove', onTouchMove, { passive: false });
+      window.addEventListener('touchend', onTouchEnd);
+      handleEl.addEventListener('mousedown', (ev) => { ev.preventDefault(); beginDrag(ev.clientX); });
+      window.addEventListener('mousemove', (ev) => moveDrag(ev.clientX));
+      window.addEventListener('mouseup', endDrag);
+    }
+    overlay.addEventListener('click', onOverlayClick);
+    document.addEventListener('keydown', onKeyDown);
+    refreshEl.addEventListener('click', onRefreshClick);
+
+    activeCaptchaCleanup = () => {
+      destroyed = true;
+      if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
+      if (usePointer) {
+        handleEl.removeEventListener('pointerdown', onPointerDown);
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerUp);
+      } else {
+        handleEl.removeEventListener('touchstart', onTouchStart);
+        window.removeEventListener('touchmove', onTouchMove);
+        window.removeEventListener('touchend', onTouchEnd);
+      }
+      overlay.removeEventListener('click', onOverlayClick);
+      document.removeEventListener('keydown', onKeyDown);
+      refreshEl.removeEventListener('click', onRefreshClick);
+    };
+
+    loadNewChallenge();
+  }
+
   document.addEventListener('submit', (e) => {
     if (e.target.id === 'auth-form') {
       e.preventDefault();
-      const mode = e.target.dataset.mode;
+      const mode = e.target.dataset.mode === 'register' ? 'register' : 'login';
       const phone = (document.getElementById('auth-phone')?.value || '').trim();
       const pass = document.getElementById('auth-pass')?.value || '';
       if (phone.length < 8) { showToast('Enter valid mobile number'); return; }
@@ -2927,68 +3277,93 @@
         const agreed = document.getElementById('reg-agree')?.checked;
         if (pass !== pass2) { showToast('Passwords do not match'); return; }
         if (!agreed) { showToast('Please accept Privacy Agreement'); return; }
-        const uid = String(155886 + state.usersDb.length);
-        state.usersDb.push({ phone, password: pass, uid, nickname: 'Member' + phone.slice(-4).toUpperCase() });
-        state.user.phone = phone;
-        state.user.password = pass;
-        state.user.uid = uid;
-        state.user.nickname = 'Member' + phone.slice(-4).toUpperCase();
-        state.isLoggedIn = true;
-        saveState();
-        showToast('Account registered & logged in!');
-        navigate('/');
-      } else {
-        const match = state.usersDb.find(u => u.phone === phone && u.password === pass);
-        if (!match) { showToast('Incorrect mobile number or password'); return; }
 
+        openSliderCaptcha({
+          mode: 'register',
+          onSuccess() {
+            const uid = String(155886 + state.usersDb.length);
+            state.usersDb.push({ phone, password: pass, uid, nickname: 'Member' + phone.slice(-4).toUpperCase() });
+            state.user.phone = phone;
+            state.user.password = pass;
+            state.user.uid = uid;
+            state.user.nickname = 'Member' + phone.slice(-4).toUpperCase();
+            state.isLoggedIn = true;
+            saveState();
+            showToast('Account registered & logged in!');
+            navigate('/');
+          }
+        });
+      } else {
         const submitBtn = e.target.querySelector('button[type="submit"]');
         if (submitBtn) {
           submitBtn.textContent = 'Logining';
           submitBtn.classList.add('is-loading');
         }
-        let spinnerWrap = document.getElementById('login-loading-spinner');
-        if (!spinnerWrap) {
-          spinnerWrap = document.createElement('div');
-          spinnerWrap.id = 'login-loading-spinner';
-          spinnerWrap.className = 'login-loading-spinner-wrap';
-          spinnerWrap.innerHTML = `
-            <div class="van-loading van-loading--spinner">
-              <span class="van-loading__spinner van-loading__spinner--spinner">
-                <i class="van-loading__line van-loading__line--1"></i>
-                <i class="van-loading__line van-loading__line--2"></i>
-                <i class="van-loading__line van-loading__line--3"></i>
-                <i class="van-loading__line van-loading__line--4"></i>
-                <i class="van-loading__line van-loading__line--5"></i>
-                <i class="van-loading__line van-loading__line--6"></i>
-                <i class="van-loading__line van-loading__line--7"></i>
-                <i class="van-loading__line van-loading__line--8"></i>
-                <i class="van-loading__line van-loading__line--9"></i>
-                <i class="van-loading__line van-loading__line--10"></i>
-                <i class="van-loading__line van-loading__line--11"></i>
-                <i class="van-loading__line van-loading__line--12"></i>
-              </span>
-            </div>
-          `;
-          if (submitBtn && submitBtn.parentNode) {
-            submitBtn.parentNode.insertBefore(spinnerWrap, submitBtn);
-          }
-        }
 
-        setTimeout(() => {
-          if (spinnerWrap && spinnerWrap.parentNode) {
-            spinnerWrap.parentNode.removeChild(spinnerWrap);
+        openSliderCaptcha({
+          mode: 'login',
+          onCancel() {
+            if (submitBtn) {
+              submitBtn.textContent = 'Login';
+              submitBtn.classList.remove('is-loading');
+            }
+          },
+          onSuccess() {
+            const match = state.usersDb.find(u => u.phone === phone && u.password === pass);
+            if (!match) {
+              if (submitBtn) {
+                submitBtn.textContent = 'Login';
+                submitBtn.classList.remove('is-loading');
+              }
+              showToast('Incorrect mobile number or password');
+              return;
+            }
+
+            let spinnerWrap = document.getElementById('login-loading-spinner');
+            if (!spinnerWrap) {
+              spinnerWrap = document.createElement('div');
+              spinnerWrap.id = 'login-loading-spinner';
+              spinnerWrap.className = 'login-loading-spinner-wrap';
+              spinnerWrap.innerHTML = `
+                <div class="van-loading van-loading--spinner">
+                  <span class="van-loading__spinner van-loading__spinner--spinner">
+                    <i class="van-loading__line van-loading__line--1"></i>
+                    <i class="van-loading__line van-loading__line--2"></i>
+                    <i class="van-loading__line van-loading__line--3"></i>
+                    <i class="van-loading__line van-loading__line--4"></i>
+                    <i class="van-loading__line van-loading__line--5"></i>
+                    <i class="van-loading__line van-loading__line--6"></i>
+                    <i class="van-loading__line van-loading__line--7"></i>
+                    <i class="van-loading__line van-loading__line--8"></i>
+                    <i class="van-loading__line van-loading__line--9"></i>
+                    <i class="van-loading__line van-loading__line--10"></i>
+                    <i class="van-loading__line van-loading__line--11"></i>
+                    <i class="van-loading__line van-loading__line--12"></i>
+                  </span>
+                </div>
+              `;
+              if (submitBtn && submitBtn.parentNode) {
+                submitBtn.parentNode.insertBefore(spinnerWrap, submitBtn);
+              }
+            }
+
+            setTimeout(() => {
+              if (spinnerWrap && spinnerWrap.parentNode) {
+                spinnerWrap.parentNode.removeChild(spinnerWrap);
+              }
+              if (submitBtn) {
+                submitBtn.textContent = 'Login';
+                submitBtn.classList.remove('is-loading');
+              }
+              state.user.phone = match.phone;
+              state.user.uid = match.uid;
+              state.user.nickname = match.nickname;
+              state.isLoggedIn = true;
+              saveState();
+              navigate('/');
+            }, 2000);
           }
-          if (submitBtn) {
-            submitBtn.textContent = 'Login';
-            submitBtn.classList.remove('is-loading');
-          }
-          state.user.phone = match.phone;
-          state.user.uid = match.uid;
-          state.user.nickname = match.nickname;
-          state.isLoggedIn = true;
-          saveState();
-          navigate('/');
-        }, 2000);
+        });
       }
     }
   });

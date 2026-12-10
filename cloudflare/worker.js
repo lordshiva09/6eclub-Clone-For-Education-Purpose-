@@ -4,6 +4,7 @@ import {
   sanitizeSharedState,
   prepareNextSnapshot
 } from '../lib/state-pure.mjs';
+import { createCaptchaService } from '../lib/captcha-core.mjs';
 import seedPayload from '../netlify/seed-state.json';
 
 const MAX_BODY_BYTES = 2 * 1024 * 1024;
@@ -43,7 +44,95 @@ export class ClubStateDO extends DurableObject {
           data TEXT NOT NULL,
           updated_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS captcha_challenges (
+          id TEXT PRIMARY KEY,
+          client_key TEXT NOT NULL,
+          target_x INTEGER NOT NULL,
+          target_y INTEGER NOT NULL,
+          created_at INTEGER NOT NULL,
+          expires_at INTEGER NOT NULL,
+          used INTEGER NOT NULL DEFAULT 0
+        );
+        CREATE TABLE IF NOT EXISTS captcha_tokens (
+          token TEXT PRIMARY KEY,
+          client_key TEXT NOT NULL,
+          mode TEXT NOT NULL,
+          created_at INTEGER NOT NULL,
+          expires_at INTEGER NOT NULL,
+          used INTEGER NOT NULL DEFAULT 0
+        );
+        CREATE TABLE IF NOT EXISTS captcha_rate_limits (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          bucket_key TEXT NOT NULL,
+          ts INTEGER NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_captcha_rl_bucket_ts ON captcha_rate_limits(bucket_key, ts);
       `);
+    });
+
+    const sql = this.ctx.storage.sql;
+    this.captchaService = createCaptchaService({
+      countRateEvents(bucketKey, sinceTs) {
+        const row = sql.exec(
+          'SELECT COUNT(*) AS cnt FROM captcha_rate_limits WHERE bucket_key = ? AND ts >= ?',
+          bucketKey,
+          sinceTs
+        ).toArray()[0];
+        return Number(row ? row.cnt : 0);
+      },
+      recordRateEvent(bucketKey, ts) {
+        sql.exec('INSERT INTO captcha_rate_limits (bucket_key, ts) VALUES (?, ?)', bucketKey, ts);
+      },
+      pruneExpired(nowTs) {
+        sql.exec('DELETE FROM captcha_rate_limits WHERE ts < ?', nowTs - 120000);
+        sql.exec('DELETE FROM captcha_challenges WHERE expires_at < ?', nowTs - 300000);
+        sql.exec('DELETE FROM captcha_tokens WHERE expires_at < ?', nowTs - 300000);
+      },
+      insertChallenge({ id, clientKey, targetX, targetY, createdAt, expiresAt }) {
+        sql.exec(
+          'INSERT INTO captcha_challenges (id, client_key, target_x, target_y, created_at, expires_at, used) VALUES (?, ?, ?, ?, ?, ?, 0)',
+          id,
+          clientKey,
+          targetX,
+          targetY,
+          createdAt,
+          expiresAt
+        );
+      },
+      getChallenge(id) {
+        const row = sql.exec(
+          'SELECT id, client_key AS clientKey, target_x AS targetX, target_y AS targetY, created_at AS createdAt, expires_at AS expiresAt, used FROM captcha_challenges WHERE id = ?',
+          id
+        ).toArray()[0];
+        return row ? { ...row, used: Number(row.used || 0) } : null;
+      },
+      markChallengeUsed(id) {
+        const row = sql.exec('SELECT used FROM captcha_challenges WHERE id = ?', id).toArray()[0];
+        if (!row || Number(row.used || 0) !== 0) return false;
+        sql.exec('UPDATE captcha_challenges SET used = 1 WHERE id = ? AND used = 0', id);
+        return true;
+      },
+      insertToken({ token, clientKey, mode, createdAt, expiresAt }) {
+        sql.exec(
+          'INSERT INTO captcha_tokens (token, client_key, mode, created_at, expires_at, used) VALUES (?, ?, ?, ?, ?, 0)',
+          token,
+          clientKey,
+          mode,
+          createdAt,
+          expiresAt
+        );
+      },
+      consumeToken(token, mode, nowTs) {
+        const row = sql.exec(
+          'SELECT token, mode, expires_at AS expiresAt, used FROM captcha_tokens WHERE token = ?',
+          token
+        ).toArray()[0];
+        if (!row || Number(row.used || 0) !== 0 || row.mode !== mode || Number(row.expiresAt) < nowTs) {
+          return false;
+        }
+        sql.exec('UPDATE captcha_tokens SET used = 1 WHERE token = ? AND used = 0', token);
+        return true;
+      }
     });
   }
 
@@ -260,6 +349,50 @@ export class ClubStateDO extends DurableObject {
         pollIntervalMs: WS_BACKUP_POLL_MS,
         ...next
       });
+    }
+
+    if (p === '/api/captcha/new' && request.method === 'POST') {
+      const clientIp = request.headers.get('CF-Connecting-IP')
+        || (request.headers.get('X-Forwarded-For') || '').split(',')[0].trim()
+        || 'cf-client';
+      const out = await this.captchaService.issueChallenge(clientIp);
+      return jsonResponse(out.status, out.body);
+    }
+
+    if (p === '/api/captcha/verify' && request.method === 'POST') {
+      const clientIp = request.headers.get('CF-Connecting-IP')
+        || (request.headers.get('X-Forwarded-For') || '').split(',')[0].trim()
+        || 'cf-client';
+      const raw = await request.text();
+      if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
+        return jsonResponse(413, { ok: false, error: 'Payload too large' });
+      }
+      let body;
+      try {
+        body = raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        return jsonResponse(400, { ok: false, error: 'Invalid JSON body' });
+      }
+      const out = await this.captchaService.verifyChallenge(clientIp, body);
+      return jsonResponse(out.status, out.body);
+    }
+
+    if (p === '/api/auth/complete' && request.method === 'POST') {
+      const clientIp = request.headers.get('CF-Connecting-IP')
+        || (request.headers.get('X-Forwarded-For') || '').split(',')[0].trim()
+        || 'cf-client';
+      const raw = await request.text();
+      if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
+        return jsonResponse(413, { ok: false, error: 'Payload too large' });
+      }
+      let body;
+      try {
+        body = raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        return jsonResponse(400, { ok: false, error: 'Invalid JSON body' });
+      }
+      const out = await this.captchaService.redeemAuthToken(clientIp, body);
+      return jsonResponse(out.status, out.body);
     }
 
     if (p === '/api/events' && request.method === 'GET') {

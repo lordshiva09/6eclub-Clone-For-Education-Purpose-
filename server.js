@@ -10,6 +10,7 @@ const {
   sanitizeSharedState,
   prepareNextSnapshot
 } = require('./lib/state-core');
+const { createCaptchaService } = require('./lib/captcha-core.mjs');
 
 const ROOT_DIR = __dirname;
 const DB_DIR = path.join(ROOT_DIR, 'db');
@@ -56,7 +57,74 @@ function createStore(defaultShared) {
         data TEXT NOT NULL,
         updated_at TEXT NOT NULL
       );
+      CREATE TABLE IF NOT EXISTS captcha_challenges (
+        id TEXT PRIMARY KEY,
+        client_key TEXT NOT NULL,
+        target_x INTEGER NOT NULL,
+        target_y INTEGER NOT NULL,
+        created_at INTEGER NOT NULL,
+        expires_at INTEGER NOT NULL,
+        used INTEGER NOT NULL DEFAULT 0
+      );
+      CREATE TABLE IF NOT EXISTS captcha_tokens (
+        token TEXT PRIMARY KEY,
+        client_key TEXT NOT NULL,
+        mode TEXT NOT NULL,
+        created_at INTEGER NOT NULL,
+        expires_at INTEGER NOT NULL,
+        used INTEGER NOT NULL DEFAULT 0
+      );
+      CREATE TABLE IF NOT EXISTS captcha_rate_limits (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        bucket_key TEXT NOT NULL,
+        ts INTEGER NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_captcha_rl_bucket_ts ON captcha_rate_limits(bucket_key, ts);
     `);
+
+    const rlCountStmt = db.prepare('SELECT COUNT(*) AS cnt FROM captcha_rate_limits WHERE bucket_key = ? AND ts >= ?');
+    const rlInsertStmt = db.prepare('INSERT INTO captcha_rate_limits (bucket_key, ts) VALUES (?, ?)');
+    const rlPruneStmt = db.prepare('DELETE FROM captcha_rate_limits WHERE ts < ?');
+    const chalInsertStmt = db.prepare('INSERT INTO captcha_challenges (id, client_key, target_x, target_y, created_at, expires_at, used) VALUES (?, ?, ?, ?, ?, ?, 0)');
+    const chalGetStmt = db.prepare('SELECT id, client_key AS clientKey, target_x AS targetX, target_y AS targetY, created_at AS createdAt, expires_at AS expiresAt, used FROM captcha_challenges WHERE id = ?');
+    const chalUseStmt = db.prepare('UPDATE captcha_challenges SET used = 1 WHERE id = ? AND used = 0');
+    const chalPruneStmt = db.prepare('DELETE FROM captcha_challenges WHERE expires_at < ?');
+    const tokInsertStmt = db.prepare('INSERT INTO captcha_tokens (token, client_key, mode, created_at, expires_at, used) VALUES (?, ?, ?, ?, ?, 0)');
+    const tokConsumeStmt = db.prepare('UPDATE captcha_tokens SET used = 1 WHERE token = ? AND mode = ? AND used = 0 AND expires_at >= ?');
+    const tokPruneStmt = db.prepare('DELETE FROM captcha_tokens WHERE expires_at < ?');
+
+    const captchaAdapter = {
+      countRateEvents(bucketKey, sinceTs) {
+        const row = rlCountStmt.get(bucketKey, sinceTs);
+        return Number(row ? row.cnt : 0);
+      },
+      recordRateEvent(bucketKey, ts) {
+        rlInsertStmt.run(bucketKey, ts);
+      },
+      pruneExpired(nowTs) {
+        rlPruneStmt.run(nowTs - 120000);
+        chalPruneStmt.run(nowTs - 300000);
+        tokPruneStmt.run(nowTs - 300000);
+      },
+      insertChallenge({ id, clientKey, targetX, targetY, createdAt, expiresAt }) {
+        chalInsertStmt.run(id, clientKey, targetX, targetY, createdAt, expiresAt);
+      },
+      getChallenge(id) {
+        const row = chalGetStmt.get(id);
+        return row ? { ...row, used: Number(row.used || 0) } : null;
+      },
+      markChallengeUsed(id) {
+        const info = chalUseStmt.run(id);
+        return Number(info && info.changes || 0) > 0;
+      },
+      insertToken({ token, clientKey, mode, createdAt, expiresAt }) {
+        tokInsertStmt.run(token, clientKey, mode, createdAt, expiresAt);
+      },
+      consumeToken(token, mode, nowTs) {
+        const info = tokConsumeStmt.run(token, mode, nowTs);
+        return Number(info && info.changes || 0) > 0;
+      }
+    };
 
     const selectStmt = db.prepare('SELECT version, data, updated_at FROM shared_state WHERE id = ?');
     const insertStmt = db.prepare('INSERT INTO shared_state (id, version, data, updated_at) VALUES (?, ?, ?, ?)');
@@ -99,6 +167,7 @@ function createStore(defaultShared) {
     return {
       engine: 'sqlite',
       dbPath: SQLITE_PATH,
+      captchaAdapter,
       getSnapshot,
       saveShared(incomingShared, opts = {}) {
         const current = getSnapshot();
@@ -137,9 +206,55 @@ function createStore(defaultShared) {
         updatedAt: parsed.updatedAt || nowIso()
       };
     };
+    const memChallenges = new Map();
+    const memTokens = new Map();
+    const memRates = new Map();
+    const fallbackCaptchaAdapter = {
+      countRateEvents(bucketKey, sinceTs) {
+        const arr = (memRates.get(bucketKey) || []).filter((t) => t >= sinceTs);
+        memRates.set(bucketKey, arr);
+        return arr.length;
+      },
+      recordRateEvent(bucketKey, ts) {
+        const arr = memRates.get(bucketKey) || [];
+        arr.push(ts);
+        memRates.set(bucketKey, arr);
+      },
+      pruneExpired(nowTs) {
+        for (const [k, c] of memChallenges) {
+          if (c.expiresAt < nowTs - 300000) memChallenges.delete(k);
+        }
+        for (const [k, t] of memTokens) {
+          if (t.expiresAt < nowTs - 300000) memTokens.delete(k);
+        }
+      },
+      insertChallenge(c) {
+        memChallenges.set(c.id, { ...c, used: 0 });
+      },
+      getChallenge(id) {
+        return memChallenges.get(id) || null;
+      },
+      markChallengeUsed(id) {
+        const c = memChallenges.get(id);
+        if (!c || c.used) return false;
+        c.used = 1;
+        return true;
+      },
+      insertToken(t) {
+        memTokens.set(t.token, { ...t, used: 0 });
+      },
+      consumeToken(token, mode, nowTs) {
+        const t = memTokens.get(token);
+        if (!t || t.used || t.mode !== mode || t.expiresAt < nowTs) return false;
+        t.used = 1;
+        return true;
+      }
+    };
+
     return {
       engine: 'json-file (' + err.message + ')',
       dbPath: JSON_FALLBACK_PATH,
+      captchaAdapter: fallbackCaptchaAdapter,
       getSnapshot,
       saveShared(incomingShared, opts = {}) {
         const current = getSnapshot();
@@ -165,7 +280,13 @@ function createStore(defaultShared) {
 
 const defaultShared = loadClubDataDefaults(ROOT_DIR);
 const store = createStore(defaultShared);
+const captchaService = createCaptchaService(store.captchaAdapter);
 const sseClients = new Set();
+
+function getClientIp(req) {
+  const raw = String(req.headers['cf-connecting-ip'] || req.socket?.remoteAddress || '127.0.0.1');
+  return raw.replace(/^::ffff:/, '');
+}
 
 function sendSsePayload(res, eventName, payload) {
   res.write(`event: ${eventName}\ndata: ${JSON.stringify(payload)}\n\n`);
@@ -359,6 +480,47 @@ const server = http.createServer(async (req, res) => {
       const snap = store.reset();
       broadcastState(snap, 'server-reset');
       sendJson(res, 200, { ok: true, ...snap });
+      return;
+    }
+
+    if (urlPath === '/api/captcha/new' && req.method === 'POST') {
+      try {
+        const out = await captchaService.issueChallenge(getClientIp(req));
+        if (out.status === 429 && out.body?.retryAfterSec) {
+          res.setHeader('Retry-After', String(out.body.retryAfterSec));
+        }
+        sendJson(res, out.status, out.body);
+      } catch (err) {
+        sendJson(res, 500, { ok: false, error: err.message || 'CAPTCHA error' });
+      }
+      return;
+    }
+
+    if (urlPath === '/api/captcha/verify' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        const out = await captchaService.verifyChallenge(getClientIp(req), body);
+        if (out.status === 429 && out.body?.retryAfterSec) {
+          res.setHeader('Retry-After', String(out.body.retryAfterSec));
+        }
+        sendJson(res, out.status, out.body);
+      } catch (err) {
+        sendJson(res, err.statusCode || 500, { ok: false, error: err.message || 'Verification failed' });
+      }
+      return;
+    }
+
+    if (urlPath === '/api/auth/complete' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        const out = await captchaService.redeemAuthToken(getClientIp(req), body);
+        if (out.status === 429 && out.body?.retryAfterSec) {
+          res.setHeader('Retry-After', String(out.body.retryAfterSec));
+        }
+        sendJson(res, out.status, out.body);
+      } catch (err) {
+        sendJson(res, err.statusCode || 500, { ok: false, error: err.message || 'Auth token verification failed' });
+      }
       return;
     }
 
