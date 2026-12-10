@@ -1226,7 +1226,6 @@
       firstDepositCount: 0,
       firstDepositAmount: 0
     };
-    let baseBettorsSum = 0;
     const records = [];
     const invitees = [];
     for (let i = 0; i < monthDates.length; i++) {
@@ -1235,7 +1234,6 @@
       summary.depositNumber += dayOv.summary.depositNumber;
       summary.depositAmount += dayOv.summary.depositAmount;
       summary.numberOfBettors += dayOv.summary.numberOfBettors;
-      baseBettorsSum += (dayOv.baseBettors != null ? dayOv.baseBettors : dayOv.summary.numberOfBettors);
       summary.totalBet = +(summary.totalBet + dayOv.summary.totalBet).toFixed(2);
       summary.firstDepositCount += dayOv.summary.firstDepositCount;
       summary.firstDepositAmount += dayOv.summary.firstDepositAmount;
@@ -1243,14 +1241,6 @@
         records.push(...dayOv.records.slice(0, 6));
         invitees.push(...dayOv.invitees.slice(0, 6));
       }
-    }
-
-    if (monthDates.length > 1 && summary.firstDepositCount > 0) {
-      const monthGapRng = makeDailyRng('6ECLUB_MONTH_OV_GAP_' + currentMonthPrefix + '_' + reportKey);
-      const monthGap = 30 + Math.floor(monthGapRng() * 11);
-      const monthBetInc = 20 + Math.floor(monthGapRng() * 16);
-      summary.depositNumber = summary.firstDepositCount + monthGap;
-      summary.numberOfBettors = Math.max(baseBettorsSum + monthBetInc, summary.depositNumber + 20);
     }
 
     return {

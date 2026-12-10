@@ -7,7 +7,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const LEDGER_SCHEMA_VERSION = 5;
+  const LEDGER_SCHEMA_VERSION = 6;
   const PLATFORM_LAUNCH_KEY = '2026-11-09';
   const IST_OFFSET_MS = 330 * 60 * 1000;
 
@@ -130,102 +130,177 @@
     return (num >= 0 ? '+' : '-') + mag;
   }
 
-  function getDailyEarnStats(dateKey) {
-    const key = dateKey || getReportDateKey();
-    const rng = makeDailyRng('6ECLUB_DAILY_EARN_' + key);
+  function buildDailyModel(key) {
+    const rng = makeDailyRng('6ECLUB_DAILY_MODEL_' + key);
     const randInt = (min, max) => min + Math.floor(rng() * (max - min + 1));
 
-    // Yesterday Total Commission: 4000 - 6000
-    const yesterdayCommission = +(randInt(4000, 5999) + (randInt(0, 99) / 100)).toFixed(2);
-
-    // Preserve baseline RNG sequence cleanly
-    const baseDirDep = randInt(70, 90);
-    const baseDirReg = randInt(Math.max(80, baseDirDep), 110);
-    randInt(5000, 9000);
-    const baseDirFirst = baseDirDep - randInt(10, 20);
-
-    const baseTeamDep = randInt(20, 40);
-    const baseTeamReg = randInt(Math.max(30, baseTeamDep), 50);
-    randInt(1000, 2000);
-    const baseTeamFirst = baseTeamDep;
-
-    const thisWeek = +(yesterdayCommission * (4.2 + rng() * 2.1)).toFixed(2);
-    const totalCommission = +(thisWeek * (2.6 + rng() * 1.4)).toFixed(2);
-
-    // Organic daily regime mix (slow ~22% -> ₹5100 salary, normal ~56% -> ₹8100 salary, peak ~22% -> ₹13000 salary)
-    // while strictly maintaining a 30-40 gap between Deposit Users and First Deposit Users.
-    const gapRng = makeDailyRng('6ECLUB_OV_DEPGAP_' + key);
-    const gRand = (min, max) => min + Math.floor(gapRng() * (max - min + 1));
-    const dayRoll = gapRng();
-    let gap = gRand(30, 40);
-
-    let dirFirstDep = baseDirFirst;
-    let teamFirstDep = baseTeamFirst;
+    // Organic daily intensity regime (~22% slow -> 5100 salary, ~56% normal -> 8100 salary, ~22% peak -> 13000 salary)
+    const dayRoll = rng();
+    let allDep, gap;
     if (dayRoll < 0.22) {
-      // Slow day: total deposits 85..98 (< 100, >= 75) -> Salary Tier 75 (5100)
-      gap = Math.min(gap, 36);
-      dirFirstDep = gRand(42, 48);
-      teamFirstDep = gRand(13, 18);
-      if (dirFirstDep + teamFirstDep + gap >= 100) {
-        teamFirstDep = Math.max(11, 96 - gap - dirFirstDep);
-      }
+      allDep = randInt(86, 97);
+      gap = randInt(30, 35);
     } else if (dayRoll > 0.78) {
-      // Peak day: total deposits 152..168 (>= 150) -> Salary Tier 150 (13000)
-      gap = Math.max(gap, 33);
-      dirFirstDep = gRand(73, 83);
-      teamFirstDep = Math.max(gRand(41, 49), 152 - gap - dirFirstDep);
+      allDep = randInt(154, 174);
+      gap = randInt(33, 40);
     } else {
-      // Normal day: total deposits 104..147 (100..149) -> Salary Tier 100 (8100)
-      const totFirst = dirFirstDep + teamFirstDep;
-      if (totFirst + gap >= 150) {
-        teamFirstDep = Math.max(18, 146 - gap - dirFirstDep);
-      } else if (totFirst + gap < 102) {
-        teamFirstDep = Math.max(20, 105 - gap - dirFirstDep);
-      }
+      allDep = randInt(108, 145);
+      gap = randInt(30, 40);
+    }
+    const allFirst = allDep - gap;
+
+    // Allocate Levels 2..6 (Team pyramid) first, then Level 1 (Direct) = remainder so L1 > L2 > L3 > L4 > L5 > L6
+    let fr2, fr3, fr4, fr5, fr6;
+    let ex2, ex3, ex4, ex5, ex6;
+    if (allDep < 100) {
+      fr6 = 1; fr5 = 2; fr4 = 3; fr3 = randInt(4, 5); fr2 = randInt(6, 7);
+      ex6 = 1; ex5 = 1; ex4 = 2; ex3 = randInt(2, 3); ex2 = randInt(4, 5);
+    } else if (allDep >= 150) {
+      fr6 = randInt(3, 5); fr5 = fr6 + randInt(2, 3); fr4 = fr5 + randInt(2, 4);
+      fr3 = fr4 + randInt(3, 4); fr2 = fr3 + randInt(4, 6);
+      ex6 = randInt(1, 2); ex5 = ex6 + 1; ex4 = ex5 + 1; ex3 = ex4 + 1; ex2 = ex3 + randInt(1, 2);
+    } else {
+      fr6 = randInt(2, 3); fr5 = fr6 + randInt(1, 2); fr4 = fr5 + randInt(2, 3);
+      fr3 = fr4 + randInt(2, 3); fr2 = fr3 + randInt(3, 4);
+      ex6 = 1; ex5 = randInt(1, 2); ex4 = ex5 + 1; ex3 = ex4 + 1; ex2 = ex3 + randInt(1, 2);
     }
 
-    const dirGap = Math.round(gap * 0.65);
-    const teamGap = gap - dirGap;
-    const dirDepUsers = dirFirstDep + dirGap;
-    const teamDepUsers = teamFirstDep + teamGap;
-    const totalDepUsers = dirDepUsers + teamDepUsers;
+    const firstByLv = {
+      1: allFirst - (fr2 + fr3 + fr4 + fr5 + fr6),
+      2: fr2, 3: fr3, 4: fr4, 5: fr5, 6: fr6
+    };
+    const depByLv = {
+      2: fr2 + ex2,
+      3: fr3 + ex3,
+      4: fr4 + ex4,
+      5: fr5 + ex5,
+      6: fr6 + ex6
+    };
+    depByLv[1] = allDep - (depByLv[2] + depByLv[3] + depByLv[4] + depByLv[5] + depByLv[6]);
 
-    // Realistic 58%..76% signup-to-deposit conversion rate (Registered > Deposit)
-    const dirReg = Math.max(baseDirReg, Math.round(dirDepUsers / (0.62 + gapRng() * 0.14)) + gRand(2, 6));
-    const teamReg = Math.max(baseTeamReg, Math.round(teamDepUsers / (0.56 + gapRng() * 0.15)) + gRand(2, 5));
+    // Scale per-deposit amount so All depositAmount meets each Salary tier's Minimum Team Deposit requirement
+    const effAvg = allDep >= 150
+      ? randInt(875, 955)
+      : (allDep >= 100 ? randInt(795, 875) : randInt(690, 775));
 
-    // Deposit volumes scaled cleanly to qualify for each Salary Chart tier's Minimum Team Deposit
-    const perUserAvg = totalDepUsers >= 150
-      ? gRand(880, 960)
-      : (totalDepUsers <= 108 ? gRand(800, 880) : gRand(760, 840));
-    const slowPerUser = gRand(690, 770);
-    const effAvg = totalDepUsers < 100 ? slowPerUser : perUserAvg;
+    const depAmtByLv = {};
+    const firstAmtByLv = {};
+    const bettorsByLv = {};
+    const baseBettorsByLv = {};
+    const totalBetByLv = {};
 
-    const dirDepAmountVal = dirDepUsers * effAvg + gRand(1400, 4600);
-    const teamDepAmountVal = teamDepUsers * (effAvg - gRand(40, 100)) + gRand(700, 2200);
+    for (let lv = 6; lv >= 1; lv--) {
+      const cnt = depByLv[lv];
+      const fr = firstByLv[lv];
+      const lvAvg = lv === 1 ? effAvg + randInt(20, 60) : Math.max(540, effAvg - lv * randInt(18, 32));
+      let dAmt = cnt * lvAvg + (lv === 1 ? randInt(1500, 3800) : randInt(200, 950));
+      if (lv < 6 && dAmt <= depAmtByLv[lv + 1]) {
+        dAmt = depAmtByLv[lv + 1] + randInt(600, 1800);
+      }
+      depAmtByLv[lv] = dAmt;
+
+      let fAmt = Math.round(dAmt * (fr / Math.max(1, cnt)) * (0.94 + rng() * 0.08));
+      fAmt = Math.min(dAmt - Math.max(200, (cnt - fr) * 280), Math.max(fr * 320, fAmt));
+      if (lv < 6 && fAmt <= firstAmtByLv[lv + 1]) {
+        fAmt = firstAmtByLv[lv + 1] + randInt(400, 1200);
+      }
+      firstAmtByLv[lv] = Math.min(dAmt - 150, fAmt);
+
+      const extraBet = lv === 1 ? randInt(14, 26) : Math.max(1, Math.round(cnt * 0.28) + randInt(1, 3));
+      let bCnt = cnt + extraBet;
+      if (lv < 6 && bCnt <= bettorsByLv[lv + 1]) {
+        bCnt = bettorsByLv[lv + 1] + randInt(2, 5);
+      }
+      bettorsByLv[lv] = bCnt;
+      baseBettorsByLv[lv] = cnt + Math.max(1, Math.round(extraBet * 0.45));
+
+      const turnMult = lv === 1 ? (6.4 + rng() * 2.1) : (5.4 + rng() * 2.4);
+      let tBet = +(dAmt * turnMult).toFixed(2);
+      if (lv < 6 && tBet <= totalBetByLv[lv + 1]) {
+        tBet = +(totalBetByLv[lv + 1] + randInt(4500, 12000)).toFixed(2);
+      }
+      totalBetByLv[lv] = tBet;
+    }
+
+    const levels = {};
+    const allSum = {
+      depositNumber: 0,
+      depositAmount: 0,
+      numberOfBettors: 0,
+      totalBet: 0,
+      firstDepositCount: 0,
+      firstDepositAmount: 0
+    };
+    let baseBettorsAll = 0;
+
+    for (let lv = 1; lv <= 6; lv++) {
+      levels[lv] = {
+        depositNumber: depByLv[lv],
+        depositAmount: depAmtByLv[lv],
+        numberOfBettors: bettorsByLv[lv],
+        totalBet: totalBetByLv[lv],
+        firstDepositCount: firstByLv[lv],
+        firstDepositAmount: firstAmtByLv[lv]
+      };
+      allSum.depositNumber += depByLv[lv];
+      allSum.depositAmount += depAmtByLv[lv];
+      allSum.numberOfBettors += bettorsByLv[lv];
+      allSum.totalBet = +(allSum.totalBet + totalBetByLv[lv]).toFixed(2);
+      allSum.firstDepositCount += firstByLv[lv];
+      allSum.firstDepositAmount += firstAmtByLv[lv];
+      baseBettorsAll += baseBettorsByLv[lv];
+    }
+    levels[0] = allSum;
+    baseBettorsByLv[0] = baseBettorsAll;
+
+    // Exact 0.6% affiliate rebate commission tied directly to All.totalBet
+    const yesterdayCommission = +(allSum.totalBet * 0.006).toFixed(2);
+    const thisWeek = +(yesterdayCommission * (4.4 + rng() * 2.2)).toFixed(2);
+    const totalCommission = +(thisWeek * (2.6 + rng() * 1.4)).toFixed(2);
+
+    // Direct = Level 1, Team = sum(Level 2..6), All = Direct + Team
+    const dirDepUsers = levels[1].depositNumber;
+    const dirFirstDep = levels[1].firstDepositCount;
+    const dirDepAmountVal = levels[1].depositAmount;
+    const teamDepUsers = allSum.depositNumber - dirDepUsers;
+    const teamFirstDep = allSum.firstDepositCount - dirFirstDep;
+    const teamDepAmountVal = allSum.depositAmount - dirDepAmountVal;
+
+    // Realistic 58%..75% signup-to-deposit conversion ratio
+    const dirReg = Math.round(dirDepUsers / (0.61 + rng() * 0.14)) + randInt(1, 4);
+    const teamReg = Math.round(teamDepUsers / (0.57 + rng() * 0.15)) + randInt(1, 4);
 
     return {
       dateKey: key,
-      yesterdayCommission,
-      thisWeek,
-      totalCommission,
-      directCount: dirReg,
-      teamCount: teamReg,
-      direct: {
-        registered: dirReg,
-        depositUsers: dirDepUsers,
-        depositAmount: fmtInrMoney(dirDepAmountVal),
-        depositAmountNum: dirDepAmountVal,
-        firstDepositUsers: dirFirstDep
-      },
-      team: {
-        registered: teamReg,
-        depositUsers: teamDepUsers,
-        depositAmount: fmtInrMoney(teamDepAmountVal),
-        depositAmountNum: teamDepAmountVal,
-        firstDepositUsers: teamFirstDep
+      levels,
+      baseBettorsByLv,
+      earn: {
+        dateKey: key,
+        yesterdayCommission,
+        thisWeek,
+        totalCommission,
+        directCount: dirReg,
+        teamCount: teamReg,
+        direct: {
+          registered: dirReg,
+          depositUsers: dirDepUsers,
+          depositAmount: fmtInrMoney(dirDepAmountVal),
+          depositAmountNum: dirDepAmountVal,
+          firstDepositUsers: dirFirstDep
+        },
+        team: {
+          registered: teamReg,
+          depositUsers: teamDepUsers,
+          depositAmount: fmtInrMoney(teamDepAmountVal),
+          depositAmountNum: teamDepAmountVal,
+          firstDepositUsers: teamFirstDep
+        }
       }
     };
+  }
+
+  function getDailyEarnStats(dateKey) {
+    return buildDailyModel(dateKey || getReportDateKey()).earn;
   }
 
   function getWeeklyEarnStats(baseDate) {
@@ -251,95 +326,11 @@
     };
   }
 
-  function buildLevelLadderSummary(key, earn) {
-    const lvl1Dep = earn.direct.depositUsers + earn.team.depositUsers;
-    const lvl1First = earn.direct.firstDepositUsers + earn.team.firstDepositUsers;
-    const lvl1Amt = earn.direct.depositAmountNum + earn.team.depositAmountNum;
-
-    const l1Rng = makeDailyRng('6ECLUB_DAILY_OVERVIEW_' + key);
-    const l1Rand = (min, max) => min + Math.floor(l1Rng() * (max - min + 1));
-    const l1BetRng = makeDailyRng('6ECLUB_OV_BETINC_' + key);
-
-    // Total Bet aligns closely with Yesterday Commission / 0.006 rebate (~7x-9x realistic rollover)
-    const commTargetBet = earn.yesterdayCommission / 0.006;
-    const l1TotalBet = +Math.max(lvl1Amt * 4.2, commTargetBet * (0.97 + l1Rng() * 0.06)).toFixed(2);
-    const l1FirstAmt = Math.min(
-      lvl1Amt - 3500,
-      Math.max(5000, Math.round(lvl1Amt * (lvl1First / Math.max(1, lvl1Dep)) * (0.95 + l1Rng() * 0.09)))
-    );
-    const l1BaseBet = lvl1Dep + l1Rand(10, 20);
-    const l1BetInc = 20 + Math.floor(l1BetRng() * 16);
-
-    const summaries = {};
-    const baseBettorsMap = {};
-    summaries[1] = {
-      depositNumber: lvl1Dep,
-      depositAmount: lvl1Amt,
-      numberOfBettors: l1BaseBet + l1BetInc,
-      totalBet: l1TotalBet,
-      firstDepositCount: lvl1First,
-      firstDepositAmount: l1FirstAmt
-    };
-    baseBettorsMap[1] = l1BaseBet;
-    summaries[0] = Object.assign({}, summaries[1]);
-    baseBettorsMap[0] = l1BaseBet;
-
-    // Strictly monotonic decreasing Levels 2..6 while preserving 30-40 gap & +20-35 bettors increment
-    const stepFrac = { 2: 0.54, 3: 0.68, 4: 0.68, 5: 0.68, 6: 0.66 };
-    for (let lv = 2; lv <= 6; lv++) {
-      const prev = summaries[lv - 1];
-      const prevBase = baseBettorsMap[lv - 1];
-      const lr = makeDailyRng('6ECLUB_DAILY_OVERVIEW_' + key + '_L' + lv);
-      const lRand = (min, max) => min + Math.floor(lr() * (max - min + 1));
-      const bRng = makeDailyRng('6ECLUB_OV_BETINC_' + key + '_L' + lv);
-
-      const minFirstAllowed = Math.max(4, 6 - lv + 4);
-      let firstDepositCount = Math.max(minFirstAllowed, Math.round(prev.firstDepositCount * stepFrac[lv]) + lRand(-1, 1));
-      firstDepositCount = Math.min(prev.firstDepositCount - 4, firstDepositCount);
-
-      const gap = lRand(30, 40);
-      let depositNumber = firstDepositCount + gap;
-      if (depositNumber >= prev.depositNumber - 2) {
-        depositNumber = Math.max(36, prev.depositNumber - lRand(4, 8));
-        firstDepositCount = Math.max(4, depositNumber - lRand(30, 36));
-      }
-
-      const scale = lv === 2 ? 0.52 + lr() * 0.08 : 0.68 + lr() * 0.10;
-      const depositAmount = Math.min(prev.depositAmount - 2500, Math.max(12000, Math.round(prev.depositAmount * scale)));
-      const firstDepositAmount = Math.min(
-        Math.min(prev.firstDepositAmount - 2000, depositAmount - 2200),
-        Math.max(4000, Math.round(depositAmount * (firstDepositCount / Math.max(1, depositNumber)) * (0.94 + lr() * 0.10)))
-      );
-      const totalBet = +Math.min(
-        +(prev.totalBet * 0.86).toFixed(2),
-        Math.max(depositAmount * 4.0, +(depositAmount * (6.2 + lr() * 2.2)).toFixed(2))
-      ).toFixed(2);
-
-      let baseBettors = Math.min(prevBase - 3, depositNumber + lRand(10, 18));
-      baseBettors = Math.max(depositNumber + 8, baseBettors);
-      const betInc = 20 + Math.floor(bRng() * 16);
-      const numberOfBettors = Math.min(prev.numberOfBettors - 3, baseBettors + betInc);
-
-      summaries[lv] = {
-        depositNumber,
-        depositAmount,
-        numberOfBettors,
-        totalBet,
-        firstDepositCount,
-        firstDepositAmount
-      };
-      baseBettorsMap[lv] = baseBettors;
-    }
-
-    return { summaries, baseBettorsMap };
-  }
-
   function computeSingleDayOverview(key, levelFilter) {
     const lvl = Math.max(0, Math.min(6, Number(levelFilter || 0)));
-    const earn = getDailyEarnStats(key);
-    const { summaries, baseBettorsMap } = buildLevelLadderSummary(key, earn);
-    const summary = summaries[lvl] || summaries[0];
-    const baseBettors = baseBettorsMap[lvl] != null ? baseBettorsMap[lvl] : baseBettorsMap[0];
+    const model = buildDailyModel(key);
+    const summary = model.levels[lvl] || model.levels[0];
+    const baseBettors = model.baseBettorsByLv[lvl] != null ? model.baseBettorsByLv[lvl] : model.baseBettorsByLv[0];
 
     const rng = makeDailyRng('6ECLUB_DAILY_CARDS_' + key + '_L' + lvl);
     const randInt = (min, max) => min + Math.floor(rng() * (max - min + 1));
@@ -347,7 +338,8 @@
     const uidPrefixes = lvl >= 1
       ? ['15', '16', '17', '18', '19']
       : ['14', '15', '16', '17', '18', '19'];
-    const cardCount = lvl >= 2 ? (lvl <= 3 ? 8 : 6) : 12;
+    const targetCards = lvl === 0 ? 12 : (lvl === 1 ? 10 : (lvl === 2 ? 8 : 6));
+    const cardCount = Math.min(summary.depositNumber, targetCards);
     const smallPresets = [200, 300, 400, 500, 500, 600, 750, 800, 900];
     const medPresets = [1000, 1200, 1500, 1800, 2000, 2400];
     const usedUids = new Set();
@@ -376,7 +368,7 @@
     });
 
     const invitees = records.map(r => ({ uid: r.uid, level: r.level, joinedAt: key, firstDeposit: r.deposit }));
-    const pendingCount = lvl >= 2 ? 3 : 5;
+    const pendingCount = lvl >= 2 ? 2 : 5;
     for (let j = 0; j < pendingCount; j++) {
       let pUid = '';
       do {
@@ -481,10 +473,11 @@
 
     if (settleKey === todayKey) {
       const nowSecOfDay = istNow.getUTCHours() * 3600 + istNow.getUTCMinutes() * 60 + istNow.getUTCSeconds();
-      // Snap ceiling to fixed hour/quarter boundary so Local & Cloudflare settlements produce identical deterministic timestamps
+      // Snap ceiling to fixed 2-hour window (or 15-min window in 00:00-02:00) so Local & Cloudflare match to the second
+      const bucketSecs = nowSecOfDay >= 7200 ? 7200 : 900;
       const stableCeiling = Math.max(
         rawSecs.length * 65,
-        Math.floor(Math.max(300, nowSecOfDay - 120) / 900) * 900 - randInt(17, 163)
+        Math.floor(Math.max(300, nowSecOfDay - 60) / bucketSecs) * bucketSecs - randInt(17, 163)
       );
       if (rawSecs[rawSecs.length - 1] > stableCeiling) {
         // Keep already-elapsed natural events untouched; only compact future events cleanly below stableCeiling
