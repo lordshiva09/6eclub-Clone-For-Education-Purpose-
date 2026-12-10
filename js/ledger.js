@@ -7,7 +7,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const LEDGER_SCHEMA_VERSION = 7;
+  const LEDGER_SCHEMA_VERSION = 8;
   const PLATFORM_LAUNCH_KEY = '2026-11-09';
   const IST_OFFSET_MS = 330 * 60 * 1000;
 
@@ -134,35 +134,51 @@
     const rng = makeDailyRng('6ECLUB_DAILY_MODEL_' + key);
     const randInt = (min, max) => min + Math.floor(rng() * (max - min + 1));
 
-    // Organic daily intensity regime (~22% slow -> 5100 salary, ~56% normal -> 8100 salary, ~22% peak -> 13000 salary)
+    // Organic daily intensity regime (~22% slow -> 3100 salary, ~56% normal -> 5100 salary, ~22% peak -> 8100 salary)
     const dayRoll = rng();
     let allDep, gap;
     if (dayRoll < 0.22) {
-      allDep = randInt(86, 97);
-      gap = randInt(30, 35);
+      allDep = randInt(89, 98);
+      gap = randInt(30, 34);
     } else if (dayRoll > 0.78) {
-      allDep = randInt(154, 174);
+      allDep = randInt(158, 174);
       gap = randInt(33, 40);
     } else {
-      allDep = randInt(108, 145);
+      allDep = randInt(114, 145);
       gap = randInt(30, 40);
     }
     const allFirst = allDep - gap;
 
     // Allocate Levels 2..6 (Team pyramid) first, then Level 1 (Direct) = remainder so L1 > L2 > L3 > L4 > L5 > L6
+    // AND Level 1 FR sits organically on the Ads Fee Chart (48-72 FR -> ₹10000-₹15000)
     let fr2, fr3, fr4, fr5, fr6;
     let ex2, ex3, ex4, ex5, ex6;
     if (allDep < 100) {
-      fr6 = 1; fr5 = 2; fr4 = 3; fr3 = randInt(4, 5); fr2 = randInt(6, 7);
+      fr6 = 1; fr5 = 2; fr4 = 3; fr3 = 4; fr2 = randInt(5, 6);
       ex6 = 1; ex5 = 1; ex4 = 2; ex3 = randInt(2, 3); ex2 = randInt(4, 5);
     } else if (allDep >= 150) {
-      fr6 = randInt(3, 5); fr5 = fr6 + randInt(2, 3); fr4 = fr5 + randInt(2, 4);
-      fr3 = fr4 + randInt(3, 4); fr2 = fr3 + randInt(4, 6);
+      fr6 = randInt(4, 5); fr5 = fr6 + randInt(2, 3); fr4 = fr5 + randInt(3, 4);
+      fr3 = fr4 + randInt(3, 5); fr2 = fr3 + randInt(5, 7);
       ex6 = randInt(1, 2); ex5 = ex6 + 1; ex4 = ex5 + 1; ex3 = ex4 + 1; ex2 = ex3 + randInt(1, 2);
+      const curTeamFr = fr2 + fr3 + fr4 + fr5 + fr6;
+      if (allFirst - curTeamFr > 72) {
+        const shift = Math.min(6, (allFirst - curTeamFr) - 70);
+        fr2 += Math.ceil(shift * 0.5);
+        fr3 += Math.floor(shift * 0.5);
+      }
     } else {
       fr6 = randInt(2, 3); fr5 = fr6 + randInt(1, 2); fr4 = fr5 + randInt(2, 3);
-      fr3 = fr4 + randInt(2, 3); fr2 = fr3 + randInt(3, 4);
+      fr3 = fr4 + randInt(2, 4); fr2 = fr3 + randInt(4, 5);
       ex6 = 1; ex5 = randInt(1, 2); ex4 = ex5 + 1; ex3 = ex4 + 1; ex2 = ex3 + randInt(1, 2);
+      const curTeamFr = fr2 + fr3 + fr4 + fr5 + fr6;
+      if (allFirst - curTeamFr > 66) {
+        const shift = (allFirst - curTeamFr) - randInt(60, 65);
+        fr2 += Math.ceil(shift * 0.45);
+        fr3 += Math.floor(shift * 0.35);
+        fr4 += shift - Math.ceil(shift * 0.45) - Math.floor(shift * 0.35);
+      } else if (allFirst - curTeamFr < 53 && fr2 > 8) {
+        fr2 = Math.max(fr3 + 2, fr2 - 2);
+      }
     }
 
     const firstByLv = {
@@ -178,8 +194,10 @@
     };
     depByLv[1] = allDep - (depByLv[2] + depByLv[3] + depByLv[4] + depByLv[5] + depByLv[6]);
 
-    // Scale per-deposit amount cleanly around ~₹480-₹520/member (e.g. 86 members ≈ ₹42000-₹44000)
-    const effAvg = randInt(480, 520);
+    // Scale per-deposit amount cleanly around ~₹485-₹525/member so every Salary tier clears its minTeamDeposit reliably
+    const effAvg = allDep >= 150
+      ? randInt(508, 532)
+      : (allDep < 120 ? randInt(495, 520) : randInt(480, 515));
 
     const depAmtByLv = {};
     const firstAmtByLv = {};
@@ -190,9 +208,9 @@
     for (let lv = 6; lv >= 1; lv--) {
       const cnt = depByLv[lv];
       const fr = firstByLv[lv];
-      const lvAvg = lv === 1 ? effAvg + randInt(-18, 18) : Math.max(430, effAvg - lv * randInt(4, 10));
-      let dAmt = Math.round(cnt * lvAvg) + (lv === 1 ? randInt(-350, 450) : randInt(-120, 220));
-      if (dAmt < cnt * 300) dAmt = cnt * 350;
+      const lvAvg = lv === 1 ? effAvg + randInt(-14, 18) : Math.max(440, effAvg - lv * randInt(4, 9));
+      let dAmt = Math.round(cnt * lvAvg) + (lv === 1 ? randInt(-250, 450) : randInt(-100, 220));
+      if (dAmt < cnt * 320) dAmt = cnt * 350;
       if (lv < 6 && dAmt <= depAmtByLv[lv + 1]) {
         dAmt = depAmtByLv[lv + 1] + randInt(300, 800);
       }
@@ -214,10 +232,20 @@
       baseBettorsByLv[lv] = cnt + Math.max(1, Math.round(extraBet * 0.45));
     }
 
-    // Ensure total deposit meets Tier 50 (30000), Tier 75 (55000), or Tier 100 (80000) organically without inflating per-user avg
+    // Ensure total deposit cleanly satisfies Tier 75 (55000 -> 5100) or Tier 100 (80000 -> 8100) without borderline misses
     const rawTotalDepAmt = [1, 2, 3, 4, 5, 6].reduce((s, lv) => s + depAmtByLv[lv], 0);
-    if (allDep >= 100 && allDep < 150 && rawTotalDepAmt < 55500) {
-      depAmtByLv[1] += (56200 - rawTotalDepAmt);
+    if (allDep >= 150 && rawTotalDepAmt < 80800) {
+      const topUp = 81200 - rawTotalDepAmt + randInt(0, 900);
+      depAmtByLv[1] += topUp;
+      firstAmtByLv[1] += Math.round(topUp * 0.72);
+    } else if (allDep >= 100 && allDep < 150 && rawTotalDepAmt < 55800) {
+      const topUp = 56400 - rawTotalDepAmt + randInt(0, 600);
+      depAmtByLv[1] += topUp;
+      firstAmtByLv[1] += Math.round(topUp * 0.72);
+    } else if (allDep >= 100 && allDep < 150 && rawTotalDepAmt >= 79500) {
+      const trim = rawTotalDepAmt - 77800;
+      depAmtByLv[1] -= trim;
+      firstAmtByLv[1] = Math.min(depAmtByLv[1] - 300, firstAmtByLv[1] - Math.round(trim * 0.7));
     }
 
     // Target yesterday's commission strictly in ₹1500-₹2700 scaled with activity, at exact 0.6% of All Total Bet
